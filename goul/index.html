@@ -5,73 +5,164 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>G.O.U.L. — GEARS. Operational &amp; Universal Language</title>
   <style>
-    :root { --bg: #0b0d12; --card: #121620; --border: rgba(255,255,255,0.1); --text: #f3f6fa; --muted: #9aa4b2; --blue: #007AFF; }
+    /* GEARS. Brand System: Pure Black Main + Cyan/Blue Dev Accent + Concentric Corners (Outer = Inner + Padding) */
+    :root {
+      --main-black: #000000;
+      --surface-dark: #0A0D12;
+      --surface-card: #10151E;
+      --dev-cyan: #00D4FF;
+      --dev-blue: #007AFF;
+      --light-ice: #E6F7FF;
+      --text-main: #FFFFFF;
+      --text-muted: #8E99A8;
+      --border: rgba(0, 212, 255, 0.16);
+      --r-outer: 28px;
+      --pad-outer: 12px;
+      --r-inner: 16px; /* Concentric: 28 - 12 = 16px */
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 72px; }
-    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-    .nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
-    .nav a:hover { color: #fff; }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
-    h1 { font-size: 40px; margin: 14px 0 10px; letter-spacing: -0.02em; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
-    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
-    .btn { padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-sec { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 36px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
-    .card h3 { margin: 0 0 8px; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    pre { background: #07090d; border: 1px solid var(--border); border-radius: 12px; padding: 18px; overflow-x: auto; font-size: 14px; color: #dbe7ff; }
-    .footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
-    .footer a { color: #66b2ff; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--main-black);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 72px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
+    .nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .nav a:hover { color: var(--dev-cyan); }
+
+    /* Concentric Hero Container */
+    .hero-shell {
+      background: var(--surface-dark);
+      border: 1px solid var(--border);
+      border-radius: var(--r-outer);
+      padding: var(--pad-outer);
+      margin-bottom: 24px;
+    }
+    .hero-inner {
+      background: linear-gradient(160deg, #0D121B 0%, #05070A 100%);
+      border-radius: var(--r-inner);
+      padding: 36px 32px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(0, 212, 255, 0.12);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: var(--dev-cyan);
+      font-size: 12px; font-weight: 700; letter-spacing: .05em;
+    }
+    h1 { font-size: 46px; margin: 16px 0 10px; letter-spacing: -0.03em; }
+    .lead { font-size: 17px; color: var(--text-muted); max-width: 720px; margin: 0 0 28px; }
+    .lead strong { color: var(--light-ice); }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      padding: 12px 20px; border-radius: 12px; text-decoration: none;
+      font-weight: 600; font-size: 14.5px; transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--dev-cyan) 0%, var(--dev-blue) 100%);
+      color: #000;
+    }
+    .btn-sec {
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Concentric Feature Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .card-shell {
+      background: var(--surface-dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 8px;
+    }
+    .card {
+      background: var(--surface-card);
+      border-radius: 14px; /* Concentric: 22 - 8 = 14px */
+      padding: 20px;
+      height: 100%;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16.5px; color: var(--light-ice); }
+    .card p { margin: 0; color: var(--text-muted); font-size: 14px; }
+    code { color: var(--dev-cyan); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    /* Concentric Code Block */
+    .code-shell {
+      background: var(--surface-dark);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 8px;
+    }
+    pre {
+      margin: 0;
+      background: #040609;
+      border-radius: 14px;
+      padding: 20px;
+      overflow-x: auto;
+      font-size: 14px;
+      color: var(--light-ice);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .kw { color: var(--dev-cyan); }
+    .cm { color: #5C6773; }
+    .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); font-size: 13px; }
+    .footer a { color: var(--dev-cyan); text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="nav">
-      <a href="../">&larr; Back to GEARS.</a>
-      <a href="https://github.com/gearsbr/G.O.U.L">GitHub &rarr;</a>
+      <a href="../">&larr; GEARS. Corporation</a>
+      <a href="https://github.com/gearsbr/G.O.U.L">GitHub Repository &rarr;</a>
     </div>
 
-    <span class="badge">OFFICIAL RELEASE v1.0.0</span>
-    <h1>G.O.U.L.</h1>
-    <p class="lead">
-      <strong>GEARS. Operational &amp; Universal Language</strong> — a statically typed, self-hosted, ahead-of-time (AOT) compiled programming language (<code>.gu</code>) for x86-64 Windows with zero Garbage Collector, interactive REPL, and bit-for-bit SHA-256 deterministic builds.
-    </p>
-
-    <div class="btns">
-      <a class="btn btn-primary" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Download Installer (goul_install.exe)</a>
-      <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.zip">Portable ZIP (Win64)</a>
-      <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.sha256">SHA-256 Checksums</a>
-      <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L">Source Code on GitHub</a>
+    <div class="hero-shell">
+      <div class="hero-inner">
+        <span class="badge">G.O.U.L. DEV &bull; v1.0.0 + ALIB BUNDLED</span>
+        <h1>G.O.U.L.</h1>
+        <p class="lead">
+          <strong>GEARS. Operational &amp; Universal Language</strong> — a statically typed, self-hosted AOT x86-64 programming language (<code>.gu</code>) with zero Garbage Collector, bundled <code>Alib</code> ecosystem library, interactive REPL, and bit-for-bit SHA-256 deterministic builds.
+        </p>
+        <div class="btns">
+          <a class="btn btn-primary" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Download Installer (goul_install.exe)</a>
+          <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.zip">Portable ZIP (Win64)</a>
+          <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.sha256">SHA-256 Checksums</a>
+          <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L">Source Code</a>
+        </div>
+      </div>
     </div>
 
     <div class="grid">
-      <div class="card">
+      <div class="card-shell"><div class="card">
         <h3>100% Self-Hosted</h3>
-        <p>Written in G.O.U.L. itself (<code>stage1.gu</code>) with zero dependency on C, GCC, Clang, LLVM, or MSVC. Verified bit-for-bit (<code>stage2 == stage3</code>).</p>
-      </div>
-      <div class="card">
+        <p>Written in G.O.U.L. (<code>stage1.gu</code>) with zero dependency on C, GCC, Clang, LLVM, or MSVC. Verified bit-for-bit (<code>stage2 == stage3</code>).</p>
+      </div></div>
+      <div class="card-shell"><div class="card">
+        <h3>Alib + std Built-In</h3>
+        <p>Ships with <code>std/goul_std.gu</code> and the full <code>Alib</code> package suite (<code>gears_math</code>, <code>gears_font</code>, <code>gears_3d</code>, <code>gears_slicer</code>, <code>vita</code>) ready to import.</p>
+      </div></div>
+      <div class="card-shell"><div class="card">
         <h3>Unified Binary (<code>goul.exe</code>)</h3>
-        <p>Run <code>.gu</code> files directly, open the interactive <code>&gt;&gt;&gt;</code> REPL, or compile standalone native x86-64 <code>.exe</code> binaries.</p>
-      </div>
-      <div class="card">
-        <h3>Zero GC &amp; Deterministic</h3>
-        <p>Dynamic 16-byte aligned stack frames, lexical block scoping, Arena/heap allocators in <code>std/goul_std.gu</code>, and <code>file:line:col</code> diagnostics.</p>
-      </div>
+        <p>Open the <code>&gt;&gt;&gt;</code> REPL, run <code>.gu</code> files natively, or compile standalone x86-64 <code>.exe</code> binaries with <code>file:line:col</code> diagnostics.</p>
+      </div></div>
     </div>
 
-    <h2>Quick Start</h2>
-    <pre><code># Open interactive REPL
-goul
+    <div class="code-shell">
+      <pre><code><span class="cm">// G.O.U.L. v1.0.0 + Alib built-in</span>
+<span class="kw">import</span> goul_std;
+<span class="kw">Alib import</span> gears_math;
 
-# Run a .gu source file directly
-goul app.gu
-
-# Compile to a native standalone .exe
-goul app.gu app.exe</code></pre>
+<span class="kw">fn</span> main() -&gt; i64 {
+    <span class="kw">return</span> gears_clamp(gears_lerp(10, 50, 80), 0, 100); <span class="cm">// 42</span>
+}</code></pre>
+    </div>
 
     <div class="footer">
       <p>Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
