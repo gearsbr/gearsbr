@@ -3,1793 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GEARS. | Engenharia de Precisão &amp; Hardware Aberto — T.U.L.I.P.A.™ &amp; Maker3D</title>
-  <meta name="description" content="GEARS. Corporation: Engenharia de precisão com modularidade controlada e hardware aberto. Criadora do T.U.L.I.P.A.™ e ecossistema integrado com Maker3D em Congonhas (MG)." />
+  <title>GEARS. — G.O.U.L. Programming Language (v1.0.0)</title>
+  <style>
+    /* GEARS. Brand System: Pure Black Main + Cyan/Blue Dev Accent + Concentric Corners (Outer = Inner + Padding) */
+    :root {
+      --black: #000000;
+      --surface: #0A0D12;
+      --card: #10151E;
+      --cyan: #00D4FF;
+      --blue: #007AFF;
+      --ice: #E6F7FF;
+      --text: #FFFFFF;
+      --muted: #8E99A8;
+      --border: rgba(0, 212, 255, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--black);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px 80px; }
 
-  <!-- Google Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Engineering/Specs) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-bar {
+      max-width: 1020px; margin: 0 auto; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-gh {
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(0, 212, 255, 0.12);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: var(--cyan) !important;
+    }
 
-  <!-- Canonical 1:1 Favicon -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="css/styles.css" />
+    /* Concentric Containers */
+    section { margin-top: 36px; }
+    .shell {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 12px;
+    }
+    .shell--accent { border-color: var(--border); }
+    .inner {
+      background: linear-gradient(160deg, #0E131D 0%, #06080C 100%);
+      border-radius: 16px; /* Concentric: 28 - 12 = 16px */
+      padding: 36px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(0, 212, 255, 0.12);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: .05em;
+    }
+    h1 { font-size: clamp(34px, 5vw, 52px); margin: 16px 0 12px; letter-spacing: -0.03em; line-height: 1.1; }
+    h2 { font-size: 26px; margin: 0 0 14px; letter-spacing: -0.02em; }
+    h3 { font-size: 17px; margin: 0 0 8px; color: var(--ice); }
+    p { margin: 0 0 14px; color: var(--muted); }
+    strong { color: var(--ice); }
+    code { color: var(--cyan); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.94em; }
+
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn {
+      padding: 12px 20px; border-radius: 12px; text-decoration: none;
+      font-weight: 700; font-size: 14.5px; cursor: pointer; border: none;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 100%); color: #000; }
+    .btn-sec { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.14); }
+
+    /* Grids */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+    .card-shell {
+      background: var(--surface); border: 1px solid var(--border-soft);
+      border-radius: 22px; padding: 8px;
+    }
+    .card {
+      background: var(--card); border-radius: 14px; /* Concentric: 22 - 8 = 14px */
+      padding: 20px; height: 100%;
+    }
+    .card p { font-size: 14px; margin: 0; }
+
+    /* Roadmap */
+    .rm-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+    .rm-item {
+      background: var(--card); border-radius: 14px; padding: 14px 18px;
+      border: 1px solid var(--border-soft);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .tag-done { color: var(--cyan); font-weight: 700; font-size: 12.5px; }
+    .tag-next { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+
+    /* PIX Box */
+    .pix-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px;
+    }
+    .pix-input {
+      flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 12px;
+      background: #05070A; color: var(--cyan); border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px;
+    }
+    #pix-msg { font-size: 13px; color: var(--cyan); font-weight: 600; }
+
+    /* Code */
+    pre {
+      margin: 16px 0 0; background: #040609; border-radius: 14px; padding: 18px;
+      border: 1px solid var(--border-soft); overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; color: var(--ice);
+    }
+
+    footer {
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border-soft);
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
 </head>
 <body>
-
-  <!-- Skip-to-content Link (a11y) -->
-  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
-
-  <!-- Header Scroll Progress Bar -->
-  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
-
-  <!-- ========================================================================
-       HEADER / NAVEGAÇÃO
-       ======================================================================== -->
-  <header class="site-header" role="banner">
-    <div class="container header-inner">
-      <a href="#visao-geral" class="brand-logo navbar-brand" aria-label="GEARS. Página Inicial">
-        <!-- Canonical 8-tooth gear with transparent bore and baseline Y=49 -->
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 56" fill="none" role="img" aria-label="GEARS. Logotipo Oficial — Engenharia de Precisão">
-          <path d="M 41.53,28.00 L 41.86,29.39 L 44.40,31.24 L 45.57,33.24 L 44.79,34.84 L 44.13,36.45 L 43.09,37.87 L 39.58,37.51 L 37.59,37.73 L 36.70,38.70 L 36.15,40.10 L 36.57,43.09 L 35.74,44.86 L 34.17,45.53 L 32.62,46.18 L 31.01,46.68 L 28.92,44.59 L 27.28,42.68 L 26.00,42.74 L 24.72,42.68 L 23.03,44.85 L 20.99,46.68 L 19.38,46.18 L 17.88,45.41 L 16.33,44.75 L 15.43,43.09 L 15.94,39.99 L 15.49,38.51 L 14.51,37.64 L 12.42,37.51 L 8.91,37.87 L 8.11,36.34 L 7.33,34.80 L 6.68,33.18 L 7.86,31.20 L 10.40,29.36 L 10.61,28.00 L 10.66,26.66 L 8.38,24.89 L 6.68,22.82 L 7.33,21.20 L 8.11,19.66 L 8.91,18.13 L 11.88,18.11 L 14.51,18.36 L 15.49,17.49 L 16.27,16.41 L 15.74,13.34 L 16.39,11.36 L 17.88,10.59 L 19.47,10.07 L 21.03,9.44 L 23.01,11.03 L 24.72,13.32 L 26.00,13.39 L 27.27,13.45 L 28.90,11.54 L 30.97,9.44 L 32.57,9.95 L 34.12,10.59 L 35.67,11.25 L 36.57,12.91 L 36.06,16.01 L 36.70,17.30 L 37.59,18.27 L 39.90,18.26 L 43.09,18.13 L 44.01,19.60 L 44.79,21.16 L 45.57,22.76 L 43.88,24.85 L 41.47,26.65 Z M 18.83,28.00 A 7.17,7.17 0 1,0 33.17,28.00 A 7.17,7.17 0 1,0 18.83,28.00 Z" fill="#0A192F" fill-rule="evenodd"/>
-          <text x="58" y="49" font-family="'Space Grotesk', 'Inter', -apple-system, sans-serif" font-weight="700" font-size="38" letter-spacing="2.5" fill="#0A192F">GEARS</text>
-          <rect x="193" y="42" width="7" height="7" fill="#0F3A4D"/>
-        </svg>
-      </a>
-
-      <nav class="nav-menu nav-links" id="nav-menu" role="navigation" aria-label="Navegação Principal">
-        <a href="#visao-geral" class="nav-link active">Visão Geral</a>
-        <a href="#filosofia-modular" class="nav-link">Filosofia</a>
-        <a href="#linha-ark" class="nav-link">Linha Ark</a>
-        <a href="#inovacoes-mecanicas" class="nav-link">Inovações</a>
-        <a href="#solucao-tulipa" class="nav-link">T.U.L.I.P.A.™</a>
-        <a href="#visualizador-modular" class="nav-link">Módulos</a>
-        <a href="#divisao-fears" class="nav-link">FEARS.™</a>
-        <a href="#ecossistema-maker3d" class="nav-link">Maker3D</a>
-        <a href="#governanca-fundacao" class="nav-link">Fundação</a>
-        <a href="#roadmap-industrial" class="nav-link">Roadmap</a>
-        <a href="#apoie-inovacao" class="nav-link">Apoie com PIX</a>
-        <a href="#faq-tecnico" class="nav-link">FAQ</a>
-        <a href="https://github.com/gearsbr/gearsbr" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--github">GitHub (Open Source) ↗</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="btn-apoie-nav" data-open-modal="pix-modal" aria-label="Abrir modal de doação PIX">
-          <span>PIX // APOIAR</span>
-        </button>
-        <a href="https://github.com/gearsbr/gearsbr" target="_blank" rel="noopener noreferrer" class="github-pill" title="Repositório Open Source no GitHub">
-          <span>GITHUB</span>
-        </a>
-        <button class="mobile-menu-toggle mobile-nav-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-label="Alternar menu de navegação">
-          MENU
-        </button>
+  <header>
+    <nav class="nav-bar">
+      <a class="brand" href="#visao-geral">GEARS. <span>// G.O.U.L.</span></a>
+      <div class="nav-links">
+        <a href="#visao-geral">Visão Geral</a>
+        <a href="#filosofia">Filosofia</a>
+        <a href="#fundacao">Fundação</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#apoie-pix">Apoie com PIX</a>
+        <a href="goul/">/goul</a>
+        <a class="nav-gh" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">GitHub &nearr;</a>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <main id="main-content" role="main">
-    <!-- ======================================================================
-         SEÇÃO 1: HERO / VISÃO GERAL COM TELEMETRIA SIMULADA DINÂMICA
-         ====================================================================== -->
-    <section class="hero" id="visao-geral">
-      <div class="container">
-        <!-- Live Dynamic Telemetry Simulator Bar -->
-        <div class="telemetry-live-bar" id="telemetry-bar" role="region" aria-label="Telemetria Dinâmica do Sistema">
-          <div class="telemetry-item">
-            <span class="pulse-led" aria-hidden="true"></span>
-            <span>NÓ: <strong>CONGONHAS-CENTRO #01</strong> (ONLINE)</span>
+  <main class="wrap">
+    <!-- VISÃO GERAL -->
+    <section id="visao-geral">
+      <div class="shell shell--accent">
+        <div class="inner">
+          <span class="badge">G.O.U.L. v1.0.0 &bull; SELF-HOSTED + ALIB BUILT-IN</span>
+          <h1>G.O.U.L.</h1>
+          <p>
+            <strong>GEARS. Operational &amp; Universal Language</strong> — linguagem de programação compilada (AOT), estaticamente tipada, 100% autossuficiente (<em>self-hosted</em>) e sem Garbage Collector para Windows x86-64. Extensão oficial <code>.gu</code>, binário unificado <code>goul.exe</code> (REPL + runner + compilador), biblioteca padrão <code>std/goul_std.gu</code> e pacotes <code>Alib</code> integrados.
+          </p>
+          <div class="btns">
+            <a class="btn btn-primary" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Baixar Instalador (goul_install.exe)</a>
+            <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.zip">Pacote ZIP (Win64)</a>
+            <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">Repositório GitHub</a>
           </div>
-          <div class="telemetry-item">
-            <span>UPTIME: <strong id="telemetry-uptime" class="tabular-nums">99.8%</strong></span>
-          </div>
-          <div class="telemetry-item">
-            <span>PM2.5: <strong id="telemetry-pm25-val" class="tabular-nums">18.4 µg/m³</strong></span>
-          </div>
-          <div class="telemetry-item">
-            <span>PM10: <strong id="telemetry-pm10-val" class="tabular-nums">34.2 µg/m³</strong></span>
-          </div>
-          <div class="telemetry-item">
-            <span>FILTRO HEPA: <strong id="telemetry-filter-gauge" class="tabular-nums">84.3% VIDA</strong></span>
-          </div>
-          <div class="telemetry-item">
-            <span>LOCALIDADE: <strong>CONGONHAS (MG) 20°29'59"S 43°51'28"W</strong></span>
-          </div>
+          <pre><code>// G.O.U.L. v1.0.0 — Compilação nativa x86-64 com Alib integrado
+import goul_std;
+Alib import gears_math;
+
+fn main() -&gt; i64 {
+    return gears_clamp(gears_lerp(10, 50, 80), 0, 100); // 42
+}</code></pre>
         </div>
+      </div>
+    </section>
 
-        <div class="hero-grid">
-          <!-- Left Column: Headline and Badges -->
-          <div class="hero-content">
-            <div class="hero-badges">
-              <span class="badge badge--opensource">HARDWARE ABERTO DE PRECISÃO</span>
-              <span class="badge badge--environment">
-                <span class="badge__dot"></span>
-                MEIO AMBIENTE &amp; MONITORAMENTO PLUVIAL
-              </span>
-              <span class="badge badge--health">
-                <span class="badge__dot"></span>
-                SAÚDE PÚBLICA RESPIRATÓRIA
-              </span>
-            </div>
-
-            <h1 class="hero-title">
-              Engenharia de precisão para <span class="highlight-emerald">ar limpo</span> e <span class="highlight-mahogany">saúde urbana</span> em cidades mineradoras.
-            </h1>
-
-            <p class="hero-lead">
-              Nascida em <strong>Congonhas (MG)</strong> sob liderança técnica de <strong>Gabriel Rossi Pereira</strong> e governança de <strong>Paula Rossi de Oliveira</strong>, a <strong>GEARS.</strong> (<em>Global Engineering &amp; Advanced Robotic Systems</em>) redefine o hardware sustentável: unimos a tolerância construtiva de um ecossistema controlado de alto padrão com a soberania e a transparência do Open Source real.
-            </p>
-
-            <div class="hero-cta-group">
-              <a href="#visualizador-modular" class="btn btn--primary">
-                Explorar Arquitetura Modular
-              </a>
-              <button type="button" class="btn btn--emerald" data-open-modal="pix-modal">
-                Apoie o Projeto via PIX
-              </button>
-              <a href="#divisao-fears" class="btn btn--outline">
-                Divisão FEARS.™ Performance
-              </a>
-            </div>
-
-            <!-- Dual Impact Strip -->
-            <div class="hero-impact-strip">
-              <div class="impact-mini-card impact-mini-card--emerald">
-                <span class="impact-mini-card__label">Eixo Ambiental // Esmeralda</span>
-                <p class="impact-mini-card__text">
-                  Descontaminação atmosférica ativa, retenção física de hematita/sílica e análise química de água da chuva.
-                </p>
-              </div>
-              <div class="impact-mini-card impact-mini-card--mahogany">
-                <span class="impact-mini-card__label">Eixo Saúde // Rich Mahogany</span>
-                <p class="impact-mini-card__text">
-                  Captura de aerossóis na cota de respiração de pedestres (~1m do solo), protegendo pulmões contra PM2.5 e PM10.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Column: CAD Technical Frame -->
-          <div class="hero-visual-frame">
-            <div class="frame-top-bar">
-              <span>CAD // TULIPA-REV.02 // MODULAR SCHEMATIC</span>
-              <span>GRID: FIBONACCI 1:1.618</span>
-            </div>
-
-            <div class="blueprint-canvas">
-              <svg class="blueprint-svg" viewBox="0 0 320 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema técnico do purificador urbano modular T.U.L.I.P.A.">
-                <!-- Measurement lines and center crosshairs -->
-                <line x1="160" y1="15" x2="160" y2="345" stroke="#0F3A4D" stroke-width="1" stroke-dasharray="4 4" opacity="0.35"/>
-                <line x1="30" y1="180" x2="290" y2="180" stroke="#0F3A4D" stroke-width="1" stroke-dasharray="4 4" opacity="0.35"/>
-
-                <!-- Petal / Rain collector coif -->
-                <path d="M85 65 L235 65 L210 120 L110 120 Z" fill="#F8F9FA" stroke="#0A192F" stroke-width="2"/>
-                <path d="M100 65 L118 120 M220 65 L202 120" stroke="#047857" stroke-width="1.5"/>
-
-                <!-- Multi-stage filter cassette -->
-                <rect x="105" y="128" width="110" height="110" rx="4" fill="#FFFFFF" stroke="#0A192F" stroke-width="2"/>
-                <line x1="115" y1="150" x2="205" y2="150" stroke="#5C1620" stroke-width="3" stroke-linecap="round"/>
-                <line x1="115" y1="175" x2="205" y2="175" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
-                <line x1="115" y1="200" x2="205" y2="200" stroke="#0F3A4D" stroke-width="2" stroke-dasharray="4 3"/>
-
-                <!-- Telemetry & Urban pole bracket base -->
-                <rect x="115" y="246" width="90" height="66" rx="4" fill="#0A192F"/>
-                <circle cx="160" cy="279" r="14" stroke="#10B981" stroke-width="1.8"/>
-                <circle cx="160" cy="279" r="4" fill="#10B981"/>
-
-                <!-- Airflow streamlines -->
-                <path d="M68 150 L98 150" stroke="#5C1620" stroke-width="2"/>
-                <polygon points="98,146 106,150 98,154" fill="#5C1620"/>
-                <path d="M252 150 L222 150" stroke="#5C1620" stroke-width="2"/>
-                <polygon points="222,146 214,150 222,154" fill="#5C1620"/>
-
-                <path d="M140 55 L140 28" stroke="#047857" stroke-width="2"/>
-                <polygon points="136,30 140,20 144,30" fill="#047857"/>
-                <path d="M180 55 L180 28" stroke="#047857" stroke-width="2"/>
-                <polygon points="176,30 180,20 184,30" fill="#047857"/>
-
-                <!-- Technical Labels -->
-                <text x="16" y="142" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#5C1620">ENTRADA PM (1M)</text>
-                <text x="112" y="16" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#047857">AR LIMPO EXAUSTÃO</text>
-                <text x="114" y="328" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#0A192F">ACOPLAMENTO POSTE (3M)</text>
-              </svg>
-
-              <div class="asset-placeholder-notice">
-                CAD SCHEMATIC // T.U.L.I.P.A.™ PRECISION HARDWARE
-              </div>
-            </div>
+    <!-- FILOSOFIA -->
+    <section id="filosofia">
+      <div class="shell">
+        <div class="inner">
+          <h2>Filosofia</h2>
+          <p>O G.O.U.L. foi projetado do zero para eliminar camadas pesadas e entregar controle total de engenharia com sintaxe limpa.</p>
+          <div class="grid">
+            <div class="card-shell"><div class="card">
+              <h3>Zero Dependências</h3>
+              <p>Não depende de LLVM, GCC, Clang, MSVC, C ou Python. O compilador <code>stage1.gu</code> compila a si mesmo com determinismo bit-a-bit (<code>SHA-256</code>).</p>
+            </div></div>
+            <div class="card-shell"><div class="card">
+              <h3>Memória Determinística</h3>
+              <p>Sem Garbage Collector. Stack frames dinâmicos alinhados a 16 bytes, escopo léxico por bloco e alocadores Arena/Heap em <code>std/goul_std.gu</code>.</p>
+            </div></div>
+            <div class="card-shell"><div class="card">
+              <h3>Pronto para Usar</h3>
+              <p>Um único binário <code>goul.exe</code> abre o terminal interativo <code>&gt;&gt;&gt;</code>, roda arquivos <code>.gu</code> diretamente ou compila executáveis nativos minúsculos.</p>
+            </div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         SEÇÃO 2: A FILOSOFIA "APPLE OPEN SOURCE" & MODULARIDADE CONTROLADA
-         ====================================================================== -->
-    <section class="section section--surface" id="filosofia-modular">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">01 // FILOSOFIA DE ENGENHARIA &amp; ARQUITETURA</span>
-          <h2 class="section-title">Nossa Filosofia: Modularidade de Precisão &amp; Rigor de Engenharia</h2>
-          <p class="section-subtitle">
-            Rejeitamos a falsa dicotomia do mercado industrial: não aceitamos a repressão dos jardins murados corporativos nem toleramos a cultura da gambiarra caótica. Somos o terceiro caminho.
+    <!-- FUNDAÇÃO -->
+    <section id="fundacao">
+      <div class="shell">
+        <div class="inner">
+          <h2>Fundação</h2>
+          <p>
+            O projeto <strong>G.O.U.L.</strong> é mantido pela <strong>GEARS. Corporation</strong> (<em>Global Engineering &amp; Advanced Robotic Systems</em>), fundada por <strong>Gabriel Rossi Pereira</strong>.
+          </p>
+          <p>
+            Nossa missão é construir uma base de software aberto, transparente e auditável — desde o compilador bootstrap em x86-64 puro (<code>stage0</code>) até o compilador auto-hospedado (<code>stage1.gu</code>) e a suíte de bibliotecas nativas <code>Alib</code>, com especificação aberta (<code>SPEC_v1.0.md</code>) e verificação contínua via GitHub Actions.
           </p>
         </div>
+      </div>
+    </section>
 
-        <div class="philosophy-grid">
-          <!-- Card Creality -->
-          <article class="philosophy-card philosophy-card--creality">
-            <div class="philosophy-card__header">
-              <span class="philosophy-card__tag">O MODELO CONVENCIONAL DE CÓDIGO ABERTO</span>
-              <h3 class="philosophy-card__title">Open Source Caótico ("Gambiarra")</h3>
-            </div>
-            <p class="philosophy-card__body">
-              Acesso irrestrito a esquemas, mas sem tolerância dimensional. Componentes frágeis, impressões desalinhadas, fios desencapados e necessidade constante de remendos caseiros. Quando vidas e pulmões dependem do equipamento, a improvisação é inaceitável.
-            </p>
-            <div class="philosophy-card__footer">
-              <span style="color: #DC2626;">STATUS: REJEITADO PELA GEARS.</span>
-            </div>
-          </article>
-
-          <!-- Card Bambu Lab -->
-          <article class="philosophy-card philosophy-card--bambulab">
-            <div class="philosophy-card__header">
-              <span class="philosophy-card__tag">O MODELO PROPRIETÁRIO FECHADO</span>
-              <h3 class="philosophy-card__title">Jardim Murado &amp; Fechamento</h3>
-            </div>
-            <p class="philosophy-card__body">
-              Engenharia espetacular e tolerâncias impecáveis, porém completamente proprietário. Criptografia em chips, peças trancadas que criminalizam reparos independentes e dados confinados a servidores corporativos distantes do cidadão.
-            </p>
-            <div class="philosophy-card__footer">
-              <span style="color: #2563EB;">STATUS: MODELO INCOMPLETO</span>
-            </div>
-          </article>
-
-          <!-- Card GEARS. -->
-          <article class="philosophy-card philosophy-card--gears">
-            <div class="philosophy-card__header">
-              <span class="philosophy-card__tag">O MODELO GEARS.</span>
-              <h3 class="philosophy-card__title">Nossa Síntese: Ecossistema Aberto de Alta Engenharia</h3>
-            </div>
-            <p class="philosophy-card__body">
-              <strong>Modularidade Oficial Controlada</strong>: todas as expansões, engates rápidos e cartuchos são fabricados com padrão de engenharia supremo e autoritário. Firmwares, esquemáticos e telemetria de ar são 100% livres e auditáveis por qualquer cidadão.
-            </p>
-            <div class="philosophy-card__footer">
-              <span style="color: var(--gears-petrol);">STATUS: CONSTITUIÇÃO GEARS.</span>
-            </div>
-          </article>
-        </div>
-
-        <!-- 7 Precision Hardware Modules Breakdown -->
-        <div style="margin-top: var(--fib-55);">
-          <div class="section-header">
-            <span class="cad-marker">7 MÓDULOS DE HARDWARE AUTORITÁRIOS</span>
-            <h3 style="font-size: 1.85rem; margin-bottom: 8px;">Arquitetura Desmontável de Precisão</h3>
-            <p style="color: var(--text-secondary); font-size: 1rem;">
-              Conheça os 7 blocos estruturais intercambiáveis do purificador urbano <strong>T.U.L.I.P.A.™</strong>:
-            </p>
-          </div>
-
-          <div class="hardware-modules-grid">
-            <!-- Módulo 1 -->
-            <article class="hardware-module-card">
-              <div>
-                <div class="module-card-header">
-                  <span class="module-card-num">MOD // 01</span>
-                  <span class="badge badge--opensource">ÓPTICA &amp; IA</span>
-                </div>
-                <h4 class="module-card-title">Módulo de Câmera &amp; Inspeção</h4>
-                <p class="module-card-desc">Inspeção contínua da saturação do filtro e turbidez de aerossóis na coifa.</p>
-              </div>
-              <div class="module-card-specs">
-                <strong>GEARS. PADRÃO:</strong>
-                <span>CMOS 1080p, lente hidrofóbica selada IP67 e iluminação estroboscópica de calibração.</span>
-              </div>
-              <div class="module-card-fears-upgrade">
-                <strong>FEARS.™ TUNING UPGRADE:</strong>
-                <span>Sensor de Espectro Duplo (RGB + NIR) com Edge-AI para hematita vs. sílica e corpo em Alumínio 6061-T6.</span>
-              </div>
-            </article>
-
-            <!-- Módulo 2 -->
-            <article class="hardware-module-card">
-              <div>
-                <div class="module-card-header">
-                  <span class="module-card-num">MOD // 02</span>
-                  <span class="badge badge--environment"><span class="badge__dot"></span>BIOMIMÉTICA</span>
-                </div>
-                <h4 class="module-card-title">Módulo de Tampas (Interna &amp; Externa)</h4>
-                <p class="module-card-desc">Dupla blindagem UV, isolamento aerodinâmico e canalização biomimética.</p>
-              </div>
-              <div class="module-card-specs">
-                <strong>GEARS. PADRÃO:</strong>
-                <span>Coifa em pétalas de PETG UV50+, guarnições de silicone grau alimentício anti-bypass.</span>
-              </div>
-              <div class="module-card-fears-upgrade">
-                <strong>FEARS.™ TUNING UPGRADE:</strong>
-                <span>Coifa em Fibra de Carbono Pre-Preg curada em autoclave com parafusos em Titânio Grau 5 (-35% arrasto).</span>
-              </div>
-            </article>
-
-            <!-- Módulo 3 -->
-            <article class="hardware-module-card">
-              <div>
-                <div class="module-card-header">
-                  <span class="module-card-num">MOD // 03</span>
-                  <span class="badge badge--health"><span class="badge__dot"></span>HEPA H13</span>
-                </div>
-                <h4 class="module-card-title">Cassete de Filtragem Multiestágio</h4>
-                <p class="module-card-desc">Retenção mecânica de PM10, PM2.5 ultrafino e gases ácidos via <em>Be-Clean Hot-Swap</em>.</p>
-              </div>
-              <div class="module-card-specs">
-                <strong>GEARS. PADRÃO:</strong>
-                <span>4 Estágios: Pré-filtro lavável &rarr; Manta poliéster &rarr; HEPA H13 (99.97%) &rarr; Carvão colmeia.</span>
-              </div>
-              <div class="module-card-fears-upgrade">
-                <strong>FEARS.™ TUNING UPGRADE:</strong>
-                <span>Mídia de Nanofibras eletrofiadas Hyper-Flow com íons de Cobre/Prata e perda de carga 50% menor.</span>
-              </div>
-            </article>
-
-            <!-- Módulo 4 -->
-            <article class="hardware-module-card">
-              <div>
-                <div class="module-card-header">
-                  <span class="module-card-num">MOD // 04</span>
-                  <span class="badge badge--opensource">ESP32-S3</span>
-                </div>
-                <h4 class="module-card-title">Placa-Mãe Industrial &amp; MCU</h4>
-                <p class="module-card-desc">Processamento em malha fechada (*Closed-Loop*), amostragem de dados e criptografia.</p>
-              </div>
-              <div class="module-card-specs">
-                <strong>GEARS. PADRÃO:</strong>
-                <span>PCB 4 camadas com verniz conformal anti-umidade, ESP32-S3 Dual-Core e criptochip ATECC608A.</span>
-              </div>
-              <div class="module-card-fears-upgrade">
-                <strong>FEARS.™ TUNING UPGRADE:</strong>
-                <span>Dual-MCU redundante (ARM Cortex-M4 + ESP32), barramento automotivo CAN-FD e caixa-preta 64MB Flash.</span>
-              </div>
-            </article>
-
-            <!-- Módulo 5 -->
-            <article class="hardware-module-card">
-              <div>
-                <div class="module-card-header">
-                  <span class="module-card-num">MOD // 05</span>
-                  <span class="badge badge--opensource">LiFePO4</span>
-                </div>
-                <h4 class="module-card-title">Módulo de Bateria &amp; BMS</h4>
-                <p class="module-card-desc">Operação contínua durante desligamento diurno da iluminação pública e contra surtos.</p>
-              </div>
-              <div class="module-card-specs">
-                <strong>GEARS. PADRÃO:</strong>
-                <span>Pack LiFePO4 12.8V 6Ah (76.8Wh), BMS com balanceamento ativo e proteção térmica (-10°C a +65°C).</span>
-              </div>
-              <div class="module-card-fears-upgrade">
-                <strong>FEARS.™ TUNING UPGRADE:</strong>
-                <span>Pack militar LiFePO4 18Ah (230Wh) com MPPT solar integrado para operação 100% off-grid 24/7.</span>
-              </div>
-            </article>
-
-            <!-- Módulo 6 -->
-            <article class="hardware-module-card">
-              <div>
-                <div class="module-card-header">
-                  <span class="module-card-num">MOD // 06</span>
-                  <span class="badge badge--opensource">IP68 / M12</span>
-                </div>
-                <h4 class="module-card-title">Entradas &amp; Barramento I/O</h4>
-                <p class="module-card-desc">Conexão rápida em campo, acoplamento no poste, diagnóstico de engenharia e flashing.</p>
-              </div>
-              <div class="module-card-specs">
-                <strong>GEARS. PADRÃO:</strong>
-                <span>Conectores industriais M12 baioneta IP68, porta USB-C magnética com proteção ESD &plusmn;15kV.</span>
-              </div>
-              <div class="module-card-fears-upgrade">
-                <strong>FEARS.™ TUNING UPGRADE:</strong>
-                <span>Conectores MIL-DTL-38999, barramento blindado e uplink direto satelital (Iridium/Swarm IoT).</span>
-              </div>
-            </article>
-
-            <!-- Módulo 7 -->
-            <article class="hardware-module-card">
-              <div>
-                <div class="module-card-header">
-                  <span class="module-card-num">MOD // 07</span>
-                  <span class="badge badge--environment"><span class="badge__dot"></span>PLUVIAL &amp; AR</span>
-                </div>
-                <h4 class="module-card-title">Módulo Pluvial &amp; Microclima</h4>
-                <p class="module-card-desc">Análise físico-química da chuva e auditoria de ar limpo na cota humana de 1 metro.</p>
-              </div>
-              <div class="module-card-specs">
-                <strong>GEARS. PADRÃO:</strong>
-                <span>Funil com eletrodo de pH, célula de condutividade TDS, turbidímetro e laser PM2.5/PM10 diferencial.</span>
-              </div>
-              <div class="module-card-fears-upgrade">
-                <strong>FEARS.™ TUNING UPGRADE:</strong>
-                <span>Espectrofotômetro óptico em linha, sensor de O2 dissolvido e anemômetro sônico ultrassônico.</span>
-              </div>
-            </article>
-          </div>
+    <!-- ROADMAP -->
+    <section id="roadmap">
+      <div class="shell">
+        <div class="inner">
+          <h2>Roadmap</h2>
+          <ul class="rm-list">
+            <li class="rm-item">
+              <span><strong>v1.0.0 — Release Oficial Win64</strong> (<code>.gu</code>, REPL, erros <code>arquivo:linha:coluna</code>, <code>import</code> com deduplicação, <code>std</code>, <code>Alib</code> integrado, 11 testes + CI)</span>
+              <span class="tag-done">CONCLUÍDO</span>
+            </li>
+            <li class="rm-item">
+              <span><strong>Assinatura Digital Open-Source</strong> (integração contínua com SignPath Foundation no GitHub Actions)</span>
+              <span class="tag-next">EM VERIFICAÇÃO</span>
+            </li>
+            <li class="rm-item">
+              <span><strong>v1.1 — Multi-Target Estável</strong> (estabilização completa de <code>--target=linux64</code> ELF64 e <code>--target=atom-os</code>)</span>
+              <span class="tag-next">PLANEJADO</span>
+            </li>
+            <li class="rm-item">
+              <span><strong>v1.2 — Unidades Físicas Estáticas</strong> (verificação dimensional em compilação: <code>mm</code>, <code>sec</code>, <code>deg_c</code>, <code>vec3&lt;T&gt;</code>)</span>
+              <span class="tag-next">PLANEJADO</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         SEÇÃO 3: PROJETO T.U.L.I.P.A.™ (DETALHAMENTO CONSTRUTIVO)
-         ====================================================================== -->
-    
-    <!-- ======================================================================
-         SEÇÃO: ECOSSISTEMA DE HARDWARE MONUMENTAL & LINHA ARK
-         ====================================================================== -->
-    <section class="section section--surface" id="linha-ark">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">PORTFÓLIO DE HARDWARE // LINHA ARK &amp; T.U.L.I.P.A.</span>
-          <h2 class="section-title">Engenharia Monumental: O Brutalismo Orgânico Assimétrico</h2>
-          <p class="section-subtitle">
-            <em>"O luxo é orgânico e assimétrico; a máquina industrial comum é fria e simétrica."</em> A GEARS. transcende a condição de ferramentas frágeis de bancada. Criamos ativos de alta precisão com carcaça monobloco <strong>Voxel Wave</strong>, absorção acústica estrutural, ausência de fixadores visíveis e cinemática fechada.
+    <!-- APOIE COM PIX -->
+    <section id="apoie-pix">
+      <div class="shell shell--accent">
+        <div class="inner">
+          <h2>Apoie com PIX</h2>
+          <p>
+            O G.O.U.L. é gratuito e open-source. Seu apoio via PIX ajuda a financiar infraestrutura, certificados de assinatura digital e o desenvolvimento contínuo do compilador e da biblioteca <code>Alib</code>.
           </p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Ark Series I -->
-          <article class="bento-card bento-card--col-4 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">COREXY DESKTOP // PRECISÃO</span>
-                <span>ARK-01</span>
-              </div>
-              <h3 class="bento-card__title">Ark Series I™</h3>
-              <p class="bento-card__desc">
-                Impressora de alta fidelidade para estúdios de design, arquitetura e laboratórios corporativos. Chassi monobloco fechado, cabeçote indutivo ultra-rápido e nivelamento piezoelétrico no bico.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Cinemática</span><span>CoreXY com Encoders Magnéticos Closed-Loop</span></li>
-              <li><span>Volume Útil</span><span>256 &times; 256 &times; 256 mm</span></li>
-              <li><span>Troca Multimaterial</span><span>AMS Pre-Staged Dual-Channel (&lt;10s)</span></li>
-            </ul>
-          </article>
-
-          <!-- Ark Series II / Pro -->
-          <article class="bento-card bento-card--col-4 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">INDÚSTRIA // TERMO-CÂMARA</span>
-                <span>ARK-02</span>
-              </div>
-              <h3 class="bento-card__title">Ark Series II™ &amp; Pro</h3>
-              <p class="bento-card__desc">
-                Produção contínua e filamentos de engenharia avançada. Câmara termicamente isolada e ativamente aquecida a até 90°C, cinemática reforçada e filtragem HEPA + Carbono com pressão negativa.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Câmara Térmica</span><span>Aquecimento Ativo até 90°C</span></li>
-              <li><span>Filamentos Nobres</span><span>Nylon-CF, PC, ASA, e Polímeros de Engenharia</span></li>
-              <li><span>Corte Ativo</span><span>Guilhotina In-Flight Eletromagnética</span></li>
-            </ul>
-          </article>
-
-          <!-- T.U.L.I.P.A. -->
-          <article class="bento-card bento-card--col-4 bento-card--environment">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--environment">
-                  <span class="badge__dot"></span>
-                  INFRAESTRUTURA AMBIENTAL // IoT
-                </span>
-                <span>PULMÃO URBANO</span>
-              </div>
-              <h3 class="bento-card__title">T.U.L.I.P.A.™</h3>
-              <p class="bento-card__desc">
-                Sistema modular biomimético de purificação atmosférica na cota de pedestre (1m do solo), acoplado a postes de cidades mineradoras com 4 estágios de filtragem mecânica e telemetria pluvial.
-              </p>
-            </div>
-            <ul class="spec-list spec-list--emerald">
-              <li><span>Instalação</span><span>Postes Públicos e Industriais (3m altura)</span></li>
-              <li><span>Retenção Crítica</span><span>Poeira de Minério, PM10 e PM2.5</span></li>
-              <li><span>Análise Pluvial</span><span>Sondas de pH, Condutividade/TDS e Turbidez</span></li>
-            </ul>
-          </article>
+          <div class="pix-row">
+            <input id="pix-key" class="pix-input" type="text" value="gabrielrossipe@gmail.com" readonly aria-label="Chave PIX oficial" />
+            <button type="button" class="btn btn-primary" onclick="copyPix()">Copiar Chave PIX</button>
+          </div>
+          <p id="pix-msg" style="margin-top:10px;min-height:20px;"></p>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         SEÇÃO: INOVAÇÕES MECÂNICAS RADICAIS
-         ====================================================================== -->
-    <section class="section" id="inovacoes-mecanicas">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">PATENTES &amp; RUPTURA // ENGENHARIA DE PRIMEIROS PRINCÍPIOS</span>
-          <h2 class="section-title">Três Inovações Mecânicas Que Redefinem o Setor</h2>
-          <p class="section-subtitle">
-            Eliminamos os maiores gargalos históricos da manufatura aditiva: purga excessiva de filamento, cortes mecânicos lentos e perda de passos por vibração.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Inovação 1: AMS Pre-Staged Dual-Channel -->
-          <article class="bento-card bento-card--col-4 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">&lt; 10 SEGUNDOS POR TROCA</span>
-                <span>AMS DUAL</span>
-              </div>
-              <h3 class="bento-card__title">AMS Pre-Staged Dual-Channel</h3>
-              <p class="bento-card__desc">
-                Enquanto o mercado recolhe 1 metro inteiro de filamento a cada troca de cor, o sistema GEARS. pré-estagia o próximo filamento a meros centímetros da zona de fusão. A troca de cor cai de 45s para menos de 10s.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Economia de Tempo</span><span>Até 75% mais rápido em impressões multicolor</span></li>
-              <li><span>Desgaste de Tubo</span><span>Redução de 90% no atrito de Bowden</span></li>
-              <li><span>Confiabilidade</span><span>Zero encravamento por retração longa</span></li>
-            </ul>
-          </article>
-
-          <!-- Inovação 2: Guilhotina Eletromagnética In-Flight -->
-          <article class="bento-card bento-card--col-4 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">CORTE EM VOO // ZERO IMPACTO</span>
-                <span>IN-FLIGHT CUTTER</span>
-              </div>
-              <h3 class="bento-card__title">Guilhotina Ativa "In-Flight"</h3>
-              <p class="bento-card__desc">
-                Cisalhamento eletromagnético ativo sem alavanca mecânica colidindo contra o chassi. O filamento é cortado em milissegundos enquanto o cabeçote se move, eliminando choques cinemáticos e ruído de batida.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Acionamento</span><span>Solenoide Eletromagnético Integrado</span></li>
-              <li><span>Lâmina</span><span>Aço Tungstênio de Precisão Cirúrgica</span></li>
-              <li><span>Vida Útil</span><span>&gt; 500.000 ciclos de cisalhamento sem folga</span></li>
-            </ul>
-          </article>
-
-          <!-- Inovação 3: Dinâmica Preditiva de Purga -->
-          <article class="bento-card bento-card--col-4 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">-70% DESCARTE PLÁSTICO</span>
-                <span>TERMODINÂMICA</span>
-              </div>
-              <h3 class="bento-card__title">Dinâmica Preditiva de Purga</h3>
-              <p class="bento-card__desc">
-                Algoritmo termodinâmico inteligente no GEARS. Studio que calcula o volume exato de purga de acordo com a viscosidade e matriz espectral de cor, reduzindo drasticamente o desperdício de plástico.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Redução de Resíduo</span><span>Até 70% menos filamento descartado</span></li>
-              <li><span>Bico Ativo</span><span>Aquecimento por indução ultra-rápido</span></li>
-              <li><span>Sensor Piezo</span><span>Nivelamento direto pelo bico (zero offset)</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SEÇÃO: GOVERNANÇA FUNDAÇÃO MANTENEDORA, WECARE & MODO CORSÁRIO
-         ====================================================================== -->
-    <section class="section section--surface" id="governanca-fundacao">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">ESTRUTURA SOCIETÁRIA // O MODELO FUNDAÇÃO ROLEX</span>
-          <h2 class="section-title">Governança Perpétua, Concierge WECare &amp; O Modo Corsário</h2>
-          <p class="section-subtitle">
-            A GEARS. adota o modelo de <strong>Fundação Mantenedora Fechada</strong> (inspirado na Fundação Hans Wilsdorf / Rolex). Não aceitamos diluição por capital predatório de curto prazo. 100% dos resultados são reinvestidos em P&amp;D, ecossistema aberto e suporte de excelência.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card bento-card--col-4 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">100% REINVESTIMENTO EM P&amp;D</span>
-                <span>MODELO ROLEX</span>
-              </div>
-              <h3 class="bento-card__title">Fundação Mantenedora</h3>
-              <p class="bento-card__desc">
-                Estrutura institucional que protege a missão de longo prazo da GEARS. Os lucros financiam bolsas para estudantes de escolas públicas em Congonhas, P&amp;D em micro-robótica e expansão de infraestrutura aberta.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Independência</span><span>Sem pressão de fundos por corte de qualidade</span></li>
-              <li><span>Compromisso</span><span>Desenvolvimento contínuo da iniciativa Maker3D</span></li>
-            </ul>
-          </article>
-
-          <article class="bento-card bento-card--col-4 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">GARANTIA &amp; CONCIERGE</span>
-                <span>SUPORTE VITALÍCIO</span>
-              </div>
-              <h3 class="bento-card__title">Programa WECare</h3>
-              <p class="bento-card__desc">
-                Serviço de atendimento concierge para estúdios e indústrias parceiras. Reposição rápida de módulos hot-swap em 24h, calibração remota assistida e garantia estendida mantida pela Fundação.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Substituição</span><span>Módulos pré-calibrados de encaixe rápido</span></li>
-              <li><span>Atendimento</span><span>Engenheiros dedicados direto da fábrica</span></li>
-            </ul>
-          </article>
-
-          <article class="bento-card bento-card--col-4 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">LIBERDADE SEM PUNIÇÃO</span>
-                <span>FILOSOFIA ABERTA</span>
-              </div>
-              <h3 class="bento-card__title">O Modo Corsário (Bandeira Pirata)</h3>
-              <p class="bento-card__desc">
-                Se você quiser modificar o hardware com peças não originais ou firmware customizado, a máquina não bloqueia nem pune. Ela exibe a elegante <em>Bandeira Pirata</em> no display: você é livre para criar, ciente da isenção de garantia do módulo alterado.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Postura Ética</span><span>Proteção não-punitiva ao usuário</span></li>
-              <li><span>Transparência</span><span>Log auditável no firmware sem travar a máquina</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SEÇÃO: ROADMAP INDUSTRIAL (FASES 0 A 4)
-         ====================================================================== -->
-    <section class="section" id="roadmap-industrial">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">PLANO DE ESCALA INDUSTRIAL // FASES 0 A 4</span>
-          <h2 class="section-title">Nosso Roadmap: Da Bancada de Congonhas à Escala Global</h2>
-          <p class="section-subtitle">
-            Um plano de execução pragmático e por etapas para transformar protótipos de bancada em produção seriada de alto padrão.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Fase 0 -->
-          <article class="bento-card bento-card--col-6 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">FASE ATUAL // VALIDAÇÃO DE BANCADA</span>
-                <span>FASE 0</span>
-              </div>
-              <h3 class="bento-card__title">Fase 0 — Unidade Alpha (Prototipagem de Validação)</h3>
-              <p class="bento-card__desc">
-                Construção e homologação da Unidade 01 de bancada em Congonhas (MG). Validação de aquecimento indutivo, piezo no bico, guilhotina ativa in-flight e display OLED com dial hático circular.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Financiamento</span><span>Bootstrap Próprio e Apoio Comunitário Local</span></li>
-              <li><span>Entregável</span><span>MVP Funcional e Dossiê de Tolerâncias Mecânicas</span></li>
-            </ul>
-          </article>
-
-          <!-- Fase 1 -->
-          <article class="bento-card bento-card--col-6 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">LOTE LIMITADO // 20 A 50 UNIDADES</span>
-                <span>FASE 1</span>
-              </div>
-              <h3 class="bento-card__title">Fase 1 — Founder Batch (Fazenda de Manufatura Própria)</h3>
-              <p class="bento-card__desc">
-                Produção seriada limitada em Print Farm própria (iniciativa Maker3D). Fornecimento para early adopters, estúdios parceiros de design e laboratórios de ponta para validação de estresse em ciclo contínuo.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Produção</span><span>Carcaças Voxel Wave em ABS/PETG técnico pós-processado</span></li>
-              <li><span>Objetivo</span><span>10.000 horas de operação acumulada sem falhas</span></li>
-            </ul>
-          </article>
-
-          <!-- Fase 2 -->
-          <article class="bento-card bento-card--col-6 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">FOMENTO À PESQUISA // SUBVENÇÃO NÃO-REEMBOLSÁVEL</span>
-                <span>FASE 2</span>
-              </div>
-              <h3 class="bento-card__title">Fase 2 — Captação Institucional &amp; Inovação Aberta</h3>
-              <p class="bento-card__desc">
-                Submissão a editais de Deep Tech (FAPEMIG Compete Minas, FINEP, Embrapii e Sebrae). Investimento em moldes de injeção termoplástica e certificações de conformidade internacional (CE, FCC, UL).
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Foco</span><span>Usinagem CNC de alta precisão e ferramentaria de injeção</span></li>
-              <li><span>Parcerias</span><span>IFMG, SENAI Centro 4.0 e Universidades Mineiras</span></li>
-            </ul>
-          </article>
-
-          <!-- Fases 3 e 4 -->
-          <article class="bento-card bento-card--col-6 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">ESCALA MUNDIAL // FUNDAÇÃO PERPÉTUA</span>
-                <span>FASES 3 &amp; 4</span>
-              </div>
-              <h3 class="bento-card__title">Fases 3 &amp; 4 — Crowdfunding Global &amp; Fundação GEARS.</h3>
-              <p class="bento-card__desc">
-                Campanha de pré-vendas global (Kickstarter / BackerKit), transição para fabricantes parceiros Tier-1 (EMS) e consolidação da Fundação Mantenedora GEARS. para proteção perpétua da governança.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Escala</span><span>Distribuição internacional e centros de distribuição regionais</span></li>
-              <li><span>Legado</span><span>100% dos lucros reinvestidos em inovação aberta e educação</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="solucao-tulipa">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">02 // O PULMÃO URBANO BIOMIMÉTICO</span>
-          <h2 class="section-title">Projeto T.U.L.I.P.A.™</h2>
-          <p class="section-subtitle">
-            <em>Treatment Unit &amp; Localized Isolation of Polluted Air</em>: a primeira sentinela atmosférica instalada em postes públicos a 3m de altura com sucção direta a 1m do solo.
-          </p>
-        </div>
-
-        <!-- Acronym bar -->
-        <div class="tulipa-acronym-bar">
-          <div>
-            <div class="tulipa-acronym-bar__title">T.U.L.I.P.A.™ — ARQUITETURA CONGONHAS (MG)</div>
-            <p class="tulipa-acronym-bar__desc">
-              Filtragem Mecânica H13 + Análise Pluvial Físico-Química + Telemetria IoT Aberta
-            </p>
-          </div>
-          <span class="badge badge--opensource">BE-CLEAN // HOT-SWAP 45s</span>
-        </div>
-
-        <!-- Tech tabs -->
-        <div class="tech-tabs" role="tablist" aria-label="Especificações do T.U.L.I.P.A.">
-          <button class="tech-tab-btn active" role="tab" aria-selected="true" data-tech-tab="visao-arquitetura">
-            01. Pilares de Engenharia &amp; Impacto
-          </button>
-          <button class="tech-tab-btn" role="tab" aria-selected="false" data-tech-tab="especificacoes-prototipo">
-            02. Ficha Técnica Oficial do Protótipo
-          </button>
-        </div>
-
-        <!-- Panel 1: Bento Grid -->
-        <div class="tech-tab-panel active" data-tech-panel="visao-arquitetura">
-          <div class="bento-grid">
-            <!-- Card 1: Environment -->
-            <article class="bento-card bento-card--col-6 bento-card--environment">
-              <div>
-                <div class="bento-card__meta">
-                  <span class="badge badge--environment">
-                    <span class="badge__dot"></span>
-                    CATEGORIA: MEIO AMBIENTE
-                  </span>
-                  <span>MOD-ENV // 01</span>
-                </div>
-                <h3 class="bento-card__title">Pétalas Biomiméticas &amp; Estação Pluvial</h3>
-                <p class="bento-card__desc">
-                  A estrutura em formato de tulipa abriga o sistema contra intempéries, difunde o ar purificado para baixo a 45° e canaliza a água da chuva pelo centro das pétalas para análise em tempo real (pH, condutividade e turbidez) antes do descarte urbano.
-                </p>
-              </div>
-              <ul class="spec-list spec-list--emerald">
-                <li><span>Telemetria Pluvial</span><span>Sondas de pH, Turbidez Óptica e Condutividade/TDS</span></li>
-                <li><span>Microclima &amp; Gases</span><span>Sensores BME280 + NDIR / MQ para Gases Tóxicos</span></li>
-                <li><span>Manufatura</span><span>PETG com Aditivação Anti-UV50+ e Aço Inox 316</span></li>
-              </ul>
-            </article>
-
-            <!-- Card 2: Health -->
-            <article class="bento-card bento-card--col-6 bento-card--health">
-              <div>
-                <div class="bento-card__meta">
-                  <span class="badge badge--health">
-                    <span class="badge__dot"></span>
-                    CATEGORIA: SAÚDE HUMANA
-                  </span>
-                  <span>MOD-HLT // 02</span>
-                </div>
-                <h3 class="bento-card__title">Captação na Cota de Respiração Humana</h3>
-                <p class="bento-card__desc">
-                  Duto posicionado na altura crítica de 1 metro do solo suga o ar diretamente onde pedestres, crianças e idosos respiram na Av. Júlia Kubitschek e Rua Bom Jesus, interceptando partículas pesadas de hematita antes da entrada no trato brônquico.
-                </p>
-              </div>
-              <ul class="spec-list spec-list--mahogany">
-                <li><span>Estágio 1 (Pré-Filtragem)</span><span>Pano Técnico Lavável (Fuligem e Poeira Mineral)</span></li>
-                <li><span>Estágios 2 e 3</span><span>Manta de Carvão Ativado + Filtro HEPA Classe H13 (99.97%)</span></li>
-                <li><span>Auditoria Diferencial</span><span>Sensores Laser de Entrada vs. Saída (Prova Real)</span></li>
-              </ul>
-            </article>
-
-            <!-- Card 3: Engineering -->
-            <article class="bento-card bento-card--col-12 bento-card--engineering">
-              <div>
-                <div class="bento-card__meta">
-                  <span class="badge badge--opensource">CONSTITUIÇÃO GEARS. // EDUCAÇÃO MAKER IFMG</span>
-                  <span>MOD-MEC // 03</span>
-                </div>
-                <h3 class="bento-card__title">Exaustão Closed-Loop, Be-Clean System e Protagonismo Estudantil</h3>
-                <p class="bento-card__desc">
-                  Projetado sob a Constituição Técnica GEARS. (durabilidade decenal, materiais imunes à oxidação, troca rápida de filtros sem ferramentas em 45 segundos), o projeto capacita jovens de escolas públicas de Congonhas (evolução do programa <em>Mais Ciência na Escola / IFMG</em>) na impressão 3D, montagem eletrônica e calibração em bancada.
-                </p>
-              </div>
-              <ul class="spec-list">
-                <li><span>Câmara de Exaustão</span><span>Blower Industrial Closed-Loop com Atenuador Acústico (&lt; 42 dBA)</span></li>
-                <li><span>Alimentação Elétrica</span><span>Rede de Iluminação Pública 12V/5V (+ Módulo Bateria LiFePO4 de Reserva)</span></li>
-                <li><span>Rede Mesh LoRa</span><span>Comunicação P2P entre unidades T.U.L.I.P.A. com failover de telemetria</span></li>
-              </ul>
-            </article>
-          </div>
-        </div>
-
-        <!-- Panel 2: Prototype Data Sheet -->
-        <div class="tech-tab-panel" data-tech-panel="especificacoes-prototipo">
-          <div class="bento-card bento-card--col-12 bento-card--engineering">
-            <div class="bento-card__meta">
-              <span class="badge badge--opensource">DATA SHEET OFICIAL // T.U.L.I.P.A.™ SERIES I</span>
-              <span>REV // CONGONHAS-MG</span>
-            </div>
-            <h3 class="bento-card__title">Parâmetros Construtivos e Operacionais do T.U.L.I.P.A.™</h3>
-            <p class="bento-card__desc">
-              Especificações técnicas de engenharia conforme documentação técnica da GEARS. Corporation e Plano de Implantação Urbana de Congonhas (MG):
-            </p>
-            <ul class="spec-list">
-              <li><span>Designação Oficial</span><span>T.U.L.I.P.A.™ — Treatment Unit &amp; Localized Isolation of Polluted Air</span></li>
-              <li><span>Cota de Fixação</span><span>Corpo principal a 3,0m de altura | Duto de captação a ~1,0m do solo</span></li>
-              <li><span>Trem de Filtragem (4 Estágios)</span><span>1. Pré-filtro lavável &rarr; 2. Carvão ativado &rarr; 3. HEPA H13 (99.97% @ 0.3µm) &rarr; 4. Atenuador acústico</span></li>
-              <li><span>Vazão Nominal de Ar</span><span>380 m³/h (Modo GEARS. Standard) | até 836 m³/h (Modo FEARS.™ High-Performance)</span></li>
-              <li><span>Consumo Energético</span><span>18W nominal por nó (eficiência classe A+, compatível com rede de iluminação 12V/5V)</span></li>
-              <li><span>Bateria &amp; Autonomia</span><span>Pack LiFePO4 76.8Wh com balanceamento ativo (operação contínua sem interrupção diurna)</span></li>
-              <li><span>Monitoramento Diferencial</span><span>Pares de sensores laser Plantower PMS7003 na entrada bruta e saída tratada</span></li>
-              <li><span>Estação Pluvial</span><span>Funil central com eletrodo de pH, célula de condutividade TDS e turbidímetro óptico</span></li>
-              <li><span>Microcontrolador &amp; Rede</span><span>ESP32-S3 Dual-Core 240MHz com Wi-Fi 802.11 b/g/n e rádio LoRa Mesh 915MHz</span></li>
-              <li><span>Corredores Piloto em Congonhas</span><span>Av. Júlia Kubitschek, Rua Bom Jesus, Praça JK e Basílica do Senhor Bom Jesus</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SEÇÃO 4: WIDGET 1 — VISUALIZADOR MODULAR INTERATIVO (EXPLODED VIEW)
-         ====================================================================== -->
-    <section class="section section--surface" id="visualizador-modular">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">03 // VISUALIZADOR MECÂNICO INTERATIVO</span>
-          <h2 class="section-title">Visualizador Modular Explodido</h2>
-          <p class="section-subtitle">
-            Alterne entre os modos montado e explodido, ative o pacote <strong>FEARS.™ High-Performance</strong> e inspecione cada subsistema de hardware com tolerância mecânica de precisão.
-          </p>
-        </div>
-
-        <div class="modular-visualizer" id="modular-visualizer">
-          <!-- Top Control Bar -->
-          <div class="visualizer-controls">
-            <div class="ecosystem-toggle" role="radiogroup" aria-label="Seletor de Ecossistema">
-              <button class="eco-btn active" data-eco="gears" role="radio" aria-checked="true">
-                <span class="eco-dot eco-dot--gears"></span> GEARS. Standard (Cívico)
-              </button>
-              <button class="eco-btn" data-eco="fears" role="radio" aria-checked="false">
-                <span class="eco-dot eco-dot--fears"></span> FEARS.™ High-Performance
-              </button>
-            </div>
-
-            <div class="view-mode-toggle">
-              <button class="btn-tool" id="btn-toggle-exploded" aria-pressed="false">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 4h4v4H4zm8 0h4v4h-4zm-8 8h4v4H4zm8 0h4v4h-4z" stroke="currentColor" stroke-width="1.5"/></svg>
-                <span>Vista Explodida</span>
-              </button>
-              <button class="btn-tool" id="fears-boost-toggle" aria-pressed="false">
-                <span>Boost FEARS.™</span>
-              </button>
-              <button class="btn-tool" id="btn-reset-view">
-                <span>Redefinir</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Visualizer Stage & Inspector Split -->
-          <div class="visualizer-body" id="visualizer-stage">
-            <div class="visualizer-canvas-frame">
-              <svg class="visualizer-svg" viewBox="0 0 400 480" id="visualizer-svg" role="img" aria-label="Diagrama dos módulos de precisão do T.U.L.I.P.A.">
-                <!-- Background CAD Grid -->
-                <defs>
-                  <pattern id="cad-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(15, 58, 77, 0.08)" stroke-width="0.5"/>
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#cad-grid-pattern)"/>
-
-                <!-- Central Guide Line -->
-                <line x1="200" y1="20" x2="200" y2="460" stroke="#0F3A4D" stroke-dasharray="4 4" stroke-width="1" opacity="0.3"/>
-
-                <!-- Module 1: Petals & Coif -->
-                <g id="mod-group-petal" class="mod-group active" data-module="mod-petal">
-                  <path d="M 120 70 L 280 70 L 250 130 L 150 130 Z" fill="#F8FAFC" stroke="#0A192F" stroke-width="2.5"/>
-                  <path d="M 140 70 L 160 130 M 260 70 L 240 130" stroke="#047857" stroke-width="1.8"/>
-                  <circle cx="200" cy="100" r="14" fill="#047857" opacity="0.15"/>
-                  <circle cx="200" cy="100" r="6" fill="#047857"/>
-                  <text x="200" y="125" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#047857">MOD-TUL-01 // PÉTALAS</text>
-                </g>
-
-                <!-- Module 2: Intake Casing -->
-                <g id="mod-group-casing" class="mod-group" data-module="mod-casing">
-                  <rect x="130" y="140" width="140" height="50" rx="4" fill="#FFFFFF" stroke="#0F3A4D" stroke-width="2"/>
-                  <line x1="145" y1="165" x2="255" y2="165" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 3"/>
-                  <text x="200" y="170" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#0F3A4D">MOD-TUL-02 // COIFA &amp; TAMPAS</text>
-                </g>
-
-                <!-- Module 3: 4-Stage Filter Cassette -->
-                <g id="mod-group-filter" class="mod-group" data-module="mod-filter">
-                  <rect x="135" y="200" width="130" height="80" rx="4" fill="#F1F5F9" stroke="#5C1620" stroke-width="2.5"/>
-                  <line x1="145" y1="218" x2="255" y2="218" stroke="#5C1620" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="145" y1="238" x2="255" y2="238" stroke="#0F3A4D" stroke-width="2.5" stroke-dasharray="4 2"/>
-                  <line x1="145" y1="258" x2="255" y2="258" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
-                  <text x="200" y="275" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#5C1620">MOD-TUL-03 // FILTRAGEM H13</text>
-                </g>
-
-                <!-- Module 4: Motherboard & MCU -->
-                <g id="mod-group-motherboard" class="mod-group" data-module="mod-motherboard">
-                  <rect x="140" y="290" width="120" height="40" rx="3" fill="#0A192F" stroke="#10B981" stroke-width="1.5"/>
-                  <rect x="155" y="302" width="16" height="16" rx="2" fill="#10B981"/>
-                  <text x="200" y="315" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" fill="#FFFFFF">MOD-TUL-04 // ESP32-S3 MCU</text>
-                </g>
-
-                <!-- Module 5: Battery & BMS -->
-                <g id="mod-group-battery" class="mod-group" data-module="mod-battery">
-                  <rect x="145" y="340" width="110" height="36" rx="3" fill="#0F3A4D" stroke="#00D2BE" stroke-width="1.5"/>
-                  <text x="200" y="362" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" fill="#00D2BE">MOD-TUL-05 // LiFePO4 76.8Wh</text>
-                </g>
-
-                <!-- Module 6: IO Bus & Connectors -->
-                <g id="mod-group-io" class="mod-group" data-module="mod-io">
-                  <rect x="150" y="385" width="100" height="26" rx="2" fill="#334155" stroke="#CBD5E1" stroke-width="1"/>
-                  <circle cx="170" cy="398" r="4" fill="#00D2BE"/>
-                  <circle cx="200" cy="398" r="4" fill="#F59E0B"/>
-                  <circle cx="230" cy="398" r="4" fill="#10B981"/>
-                  <text x="200" y="407" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="700" fill="#CBD5E1">MOD-TUL-06 // I/O M12 IP68</text>
-                </g>
-
-                <!-- Module 7: Pluvial Chamber & Urban Pole Mount -->
-                <g id="mod-group-telemetry" class="mod-group" data-module="mod-telemetry">
-                  <rect x="155" y="420" width="90" height="34" rx="3" fill="#0A192F" stroke="#0F3A4D" stroke-width="2"/>
-                  <circle cx="200" cy="437" r="8" stroke="#10B981" stroke-width="1.5"/>
-                  <text x="200" y="449" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700" fill="#FFFFFF">MOD-TUL-07 // PLUVIAL</text>
-                </g>
-
-                <!-- FEARS.™ High-Performance Twin Turbo Booster (Hidden in GEARS mode) -->
-                <g id="mod-group-fears-turbo" class="mod-group fears-only" data-module="mod-fears-turbo">
-                  <rect x="290" y="190" width="80" height="100" rx="6" fill="#060D17" stroke="#00D2BE" stroke-width="2.5"/>
-                  <circle cx="330" cy="240" r="24" stroke="#00D2BE" stroke-width="2" stroke-dasharray="4 2"/>
-                  <circle cx="330" cy="240" r="10" fill="#00D2BE"/>
-                  <text x="330" y="278" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700" fill="#00D2BE">FEARS.™ TWIN TURBO</text>
-                </g>
-              </svg>
-            </div>
-
-            <!-- Inspector Panel -->
-            <aside class="visualizer-inspector" id="visualizer-inspector">
-              <div>
-                <div class="inspector-badge" id="inspector-code">MOD-TUL-01 // COLETOR BIOMIMÉTICO</div>
-                <h3 class="inspector-title" id="inspector-name">Pétalas Biomiméticas &amp; Estação Pluvial</h3>
-                <p class="inspector-cat" id="inspector-cat">Meio Ambiente &amp; Aerodinâmica Urbana</p>
-                
-                <table class="inspector-specs-table">
-                  <tbody id="inspector-specs">
-                    <tr><td>Cota de Fixação:</td><td>3,0 metros do solo</td></tr>
-                    <tr><td>Material Estrutural:</td><td>PETG Técnico com proteção anti-UV50+</td></tr>
-                    <tr><td>Função Primária:</td><td>Captação pluvial e difusão aerodinâmica do ar a 45°</td></tr>
-                    <tr><td>Troca / Manutenção:</td><td>Sistema Be-Clean Hot-Swap (sem ferramentas, 45s)</td></tr>
-                    <tr><td>Sensores Integrados:</td><td>Sondas de pH, Condutividade (TDS) e Turbidez Óptica</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <!-- Quick Module Selector Buttons -->
-              <div>
-                <label style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
-                  Selecionar Componente:
-                </label>
-                <div class="module-selector-pills">
-                  <button type="button" class="module-btn active" data-module="mod-petal">Pétalas (01)</button>
-                  <button type="button" class="module-btn" data-module="mod-casing">Tampas (02)</button>
-                  <button type="button" class="module-btn" data-module="mod-filter">Filtro H13 (03)</button>
-                  <button type="button" class="module-btn" data-module="mod-motherboard">Placa ESP32 (04)</button>
-                  <button type="button" class="module-btn" data-module="mod-battery">Bateria BMS (05)</button>
-                  <button type="button" class="module-btn" data-module="mod-io">Barramento (06)</button>
-                  <button type="button" class="module-btn" data-module="mod-telemetry">Pluvial (07)</button>
-                  <button type="button" class="module-btn" data-module="mod-fears-turbo">Turbina FEARS.™</button>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SEÇÃO 5: WIDGET 2 — CALCULADORA DE IMPACTO URBANO DE PARTICULADOS
-         ====================================================================== -->
-    <section class="section" id="calculadora-impacto">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">04 // SIMULAÇÃO EPIDEMIOLÓGICA &amp; AMBIENTAL</span>
-          <h2 class="section-title">Calculadora de Impacto de Particulados</h2>
-          <p class="section-subtitle">
-            Simule a massa de pó de minério (hematita e sílica) interceptada anualmente nos corredores de <strong>Congonhas (MG)</strong> e o volume de consultas respiratórias evitadas.
-          </p>
-        </div>
-
-        <div class="calculator-container">
-          <!-- Congonhas Presets Bar -->
-          <div class="calc-presets-bar">
-            <span>Corredores de Congonhas:</span>
-            <button type="button" class="preset-btn active" data-preset="julia-kubitschek">
-              Av. Júlia Kubitschek (Pico Viário)
-            </button>
-            <button type="button" class="preset-btn" data-preset="bom-jesus">
-              Rua Bom Jesus &amp; Centro Histórico
-            </button>
-            <button type="button" class="preset-btn" data-preset="cinturao-mina">
-              Cinturão de Amortecimento de Lavra
-            </button>
-          </div>
-
-          <div class="calc-grid">
-            <!-- Sliders Inputs -->
-            <div class="calc-inputs">
-              <!-- Slider 1: Nodes -->
-              <div class="calc-field">
-                <div class="calc-field-header">
-                  <label for="calc-range-flow">Postes com Unidades T.U.L.I.P.A.™:</label>
-                  <span class="calc-field-value tabular-nums" id="val-nodes">10 postes</span>
-                </div>
-                <input type="range" id="calc-range-flow" min="1" max="50" value="10" step="1" aria-label="Número de postes públicos equipados" />
-              </div>
-
-              <!-- Slider 2: PM Concentration -->
-              <div class="calc-field">
-                <div class="calc-field-header">
-                  <label for="calc-range-pm">Concentração Média PM2.5 / PM10:</label>
-                  <span class="calc-field-value tabular-nums" id="val-pm">45 µg/m³</span>
-                </div>
-                <input type="range" id="calc-range-pm" min="15" max="150" value="45" step="5" aria-label="Concentração de material particulado em microgramas por metro cúbico" />
-              </div>
-
-              <!-- Slider 3: Operating Hours -->
-              <div class="calc-field">
-                <div class="calc-field-header">
-                  <label for="calc-range-hours">Horas de Operação Diária:</label>
-                  <span class="calc-field-value tabular-nums" id="val-hours">24 horas (Contínuo)</span>
-                </div>
-                <input type="range" id="calc-range-hours" min="8" max="24" value="24" step="2" aria-label="Horas de operação diária dos ventiladores" />
-              </div>
-
-              <!-- FEARS Boost Toggle -->
-              <div class="calc-toggle-fears">
-                <input type="checkbox" id="fears-boost-calc-toggle" />
-                <label for="fears-boost-calc-toggle" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--gears-navy); cursor: pointer;">
-                  Ativar Motor FEARS.™ Twin-Turbine (+120% vazão de ar por nó)
-                </label>
-              </div>
-            </div>
-
-            <!-- KPI Results Output -->
-            <div class="calc-outputs">
-              <div class="calc-kpi-card calc-kpi-card--petrol">
-                <span class="calc-kpi-label">Volume Anual de Ar Descontaminado</span>
-                <div class="calc-kpi-value tabular-nums" id="calc-clean-air">33.288.000 m³</div>
-                <p class="calc-kpi-sub">Equivalente à respiração limpa de uma cidade média durante 1 ano.</p>
-              </div>
-
-              <div class="calc-kpi-card calc-kpi-card--emerald">
-                <span class="calc-kpi-label">Poeira Mineral Retida no Filtro H13</span>
-                <div class="calc-kpi-value tabular-nums" id="calc-mass-pm">149,7 kg/ano</div>
-                <p class="calc-kpi-sub">Minério de ferro (hematita/sílica) impedido de penetrar alvéolos pulmonares.</p>
-              </div>
-
-              <div class="calc-kpi-card calc-kpi-card--mahogany">
-                <span class="calc-kpi-label">Consultas Respiratórias Evitadas</span>
-                <div class="calc-kpi-value tabular-nums" id="calc-health-savings">~31 atendimentos</div>
-                <p class="calc-kpi-sub">Estimativa baseada em fatores de risco epidemiológico da OMS para Congonhas.</p>
-              </div>
-            </div>
-
-            <!-- Calculator Bottom Action Bar -->
-            <div class="calc-actions">
-              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
-                FÓRMULA CANÔNICA: V = Nós &times; Q &times; T &bull; M = V &times; 365 &times; C_pm &times; &eta;
-              </span>
-              <button type="button" class="btn btn--outline" id="btn-export-calc">
-                <span>Copiar Relatório da Simulação</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SEÇÃO 6: DIVISÃO FEARS.™ HIGH-PERFORMANCE TUNING
-         ====================================================================== -->
-    <section class="section section--fears" id="divisao-fears">
-      <div class="container">
-        <div class="fears-header-brand">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 56" fill="none" role="img" aria-label="FEARS.™ High Performance Division">
-            <g transform="translate(26, 28)">
-              <path d="M -3.28 -14.23 L -2.56 -20.84 L 2.56 -20.84 L 3.28 -14.23 A 14.6 14.6 0 0 1 7.74 -12.38 L 12.93 -16.55 L 16.55 -12.93 L 12.38 -7.74 A 14.6 14.6 0 0 1 14.23 -3.28 L 20.84 -2.56 L 20.84 2.56 L 14.23 3.28 A 14.6 14.6 0 0 1 12.38 7.74 L 16.55 12.93 L 12.93 16.55 L 7.74 12.38 A 14.6 14.6 0 0 1 3.28 14.23 L 2.56 20.84 L -2.56 20.84 L -3.28 14.23 A 14.6 14.6 0 0 1 -7.74 12.38 L -12.93 16.55 L -16.55 12.93 L -12.38 7.74 A 14.6 14.6 0 0 1 -14.23 3.28 L -20.84 2.56 L -20.84 -2.56 L -14.23 -3.28 A 14.6 14.6 0 0 1 -12.38 -7.74 L -16.55 -12.93 L -12.93 -16.55 L -7.74 -12.38 A 14.6 14.6 0 0 1 -3.28 -14.23 Z M 0 -6.50 A 6.50 6.50 0 1 0 0 6.50 A 6.50 6.50 0 1 0 0 -6.50 Z" fill="#00D2BE" fill-rule="evenodd"/>
-              <circle r="3.8" fill="#FFFFFF"/>
-            </g>
-            <text x="58" y="44" font-family="'Space Grotesk', 'Inter', -apple-system, sans-serif" font-weight="700" font-size="34" letter-spacing="2.8" fill="#FFFFFF">FEARS</text>
-            <rect x="180" y="38" width="6" height="6" fill="#00D2BE"/>
-            <text x="189" y="24" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" fill="#00D2BE">TM</text>
-            <text x="59" y="53" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="7.5" letter-spacing="1.5" fill="#94A3B8">HIGH-PERFORMANCE TUNING // GEARS. CORP.</text>
-          </svg>
-        </div>
-
-        <div class="section-header">
-          <span class="cad-marker cad-marker--fears">05 // ULTRA-PERFORMANCE TUNING &amp; REGIMES SEVEROS</span>
-          <h2 class="section-title">A Divisão FEARS.™ — O Paralelo Mercedes-AMG &amp; Maybach</h2>
-          <p class="section-subtitle" style="color: var(--text-on-dark-muted);">
-            Se a GEARS. é o alicerce de infraestrutura urbana aberta e saúde ambiental, a <strong>FEARS.™</strong> é o braço de tuning de ultra-alta performance e comissionamento sob medida para frentes de lavra, plantas industriais severas e mineração subterrânea.
-          </p>
-        </div>
-
-        <div class="fears-grid">
-          <!-- FEARS Module 1 -->
-          <article class="fears-card">
-            <div>
-              <span class="fears-card__badge">AEROESPACIAL // CARBON FIBER</span>
-              <h3 class="fears-card__title">Coifa em Fibra de Carbono &amp; Titânio</h3>
-              <p class="fears-card__desc">
-                Substituição do polímero por compósito de fibra de carbono pré-impregnada curada em autoclave. Redução de 35% no arrasto fluidodinâmico e parafusos de fixação em Titânio Grau 5 com amortecimento harmônico de ressonância.
-              </p>
-            </div>
-            <div class="fears-card__specs">
-              <span>RESISTÊNCIA A IMPACTOS: &gt; 250J // PESO: -48%</span>
-            </div>
-          </article>
-
-          <!-- FEARS Module 2 -->
-          <article class="fears-card">
-            <div>
-              <span class="fears-card__badge">PROPULSÃO // TWIN TURBINE</span>
-              <h3 class="fears-card__title">Turbinas Hiperbáricas Balanceadas</h3>
-              <p class="fears-card__desc">
-                Dois blowers industriais de levitação magnética operando em contrapressão com mancais cerâmicos de nitreto de silício. Elevação da vazão para 836 m³/h em áreas de carregamento de minério de alta densidade particulada.
-              </p>
-            </div>
-            <div class="fears-card__specs">
-              <span>VAZÃO ELEVADA: +120% // MTBF: &gt; 80.000 HORAS</span>
-            </div>
-          </article>
-
-          <!-- FEARS Module 3 -->
-          <article class="fears-card">
-            <div>
-              <span class="fears-card__badge">DESCONTAMINAÇÃO // PLASMA</span>
-              <h3 class="fears-card__title">Câmara de Plasma Bipolar &amp; Íons</h3>
-              <p class="fears-card__desc">
-                Célula de ionização a plasma de alta voltagem acoplada a nanopartículas de Prata e Cobre. Neutraliza ativamente compostos orgânicos voláteis (VOCs), vapores ácidos industriais e patógenos biológicos com eficiência bactericida instantânea.
-              </p>
-            </div>
-            <div class="fears-card__specs">
-              <span>DENSIDADE IÔNICA: 200M ÍONS/CM³ // CATÁLISE PURA</span>
-            </div>
-          </article>
-        </div>
-
-        <div style="margin-top: var(--fib-34); text-align: center;">
-          <a href="#visualizador-modular" class="btn btn--fears">
-            Experimentar Módulos FEARS.™ no Visualizador 3D
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SEÇÃO 7: DOAÇÃO / APOIO FINANCEIRO INTERATIVO COM PIX
-         ====================================================================== -->
-    <section class="section section--surface" id="apoie-inovacao">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">06 // APOIE A INOVAÇÃO ABERTA &amp; HARDWARE CÍVICO</span>
-          <h2 class="section-title">Apoie a Inovação Aberta. Financie Ar Limpo para Congonhas.</h2>
-          <p class="section-subtitle">
-            Sua doação direta financia insumos para manufatura de novos módulos T.U.L.I.P.A.™, bolsas de tecnologia para alunos da rede pública no IFMG e garante que a telemetria do ar permaneça 100% aberta para a sociedade.
-          </p>
-        </div>
-
-        <!-- 3 Support Tiers Grid -->
-        <div class="donation-tiers-grid">
-          <!-- Tier 1 -->
-          <article class="donation-tier-card">
-            <div>
-              <div class="tier-header">
-                <span class="badge badge--opensource">NÍVEL 01 // CÍVICO</span>
-                <h3 class="tier-title">Apoiador Cívico &amp; Maker</h3>
-                <div class="tier-price">R$ 25 a R$ 99</div>
-              </div>
-              <p class="tier-desc">
-                Financia 1 bobina de filamento técnico PETG UV para impressão das pétalas biomiméticas do difusor de ar.
-              </p>
-              <ul class="tier-perks">
-                <li>Nome gravado no Mural de Mantenedores do GitHub</li>
-                <li>Boletim mensal exclusivo com telemetria de Congonhas</li>
-                <li>Participação na comunidade técnica aberta</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn--primary" data-open-modal="pix-modal" data-tier-amount="25">
-              Apoiar com PIX (R$ 25+)
-            </button>
-          </article>
-
-          <!-- Tier 2 -->
-          <article class="donation-tier-card donation-tier-card--featured">
-            <span class="tier-featured-pill">RECOMENDADO</span>
-            <div>
-              <div class="tier-header">
-                <span class="badge badge--environment"><span class="badge__dot"></span>NÍVEL 02 // HARDWARE</span>
-                <h3 class="tier-title">Desenvolvedor de Módulo</h3>
-                <div class="tier-price">R$ 100 a R$ 499</div>
-              </div>
-              <p class="tier-desc">
-                Cobre a reposição completa de 1 cartucho de filtros HEPA H13 e carvão ativado, garantindo ar puro por 3 meses contínuos.
-              </p>
-              <ul class="tier-perks">
-                <li>Acesso antecipado aos esquemáticos CAD de novos módulos</li>
-                <li>Changelogs de firmware e builds beta para ESP32</li>
-                <li>Convite para reuniões virtuais de bancada com a equipe</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn--emerald" data-open-modal="pix-modal" data-tier-amount="100">
-              Apoiar com PIX (R$ 100+)
-            </button>
-          </article>
-
-          <!-- Tier 3 -->
-          <article class="donation-tier-card donation-tier-card--fears">
-            <div>
-              <div class="tier-header">
-                <span class="badge badge--fears"><span class="badge__dot"></span>NÍVEL 03 // INSTITUCIONAL</span>
-                <h3 class="tier-title">Mantenedor &amp; FEARS.™ Patron</h3>
-                <div class="tier-price">R$ 500+</div>
-              </div>
-              <p class="tier-desc">
-                Viabiliza a confecção da placa-mãe industrializada com microcontrolador ESP32-S3 e instalação de um novo nó em poste público.
-              </p>
-              <ul class="tier-perks">
-                <li>Placa em aço inoxidável com nome gravada no chassi do nó</li>
-                <li>Relatório técnico semestral ESG de emissões e retenção</li>
-                <li>Bolsa maker para 1 estudante de Congonhas (IFMG)</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn--primary" data-open-modal="pix-modal" data-tier-amount="500">
-              Apoiar com PIX (R$ 500+)
-            </button>
-          </article>
-        </div>
-
-        <!-- Official Bank Details & Governance Box -->
-        <div class="bank-details-box">
-          <div>
-            <span class="cad-marker">DADOS BANCÁRIOS OFICIAIS // CONTA PJ</span>
-            <h3 style="font-size: 1.35rem; margin-bottom: 8px;">Transferência &amp; TED Institucional</h3>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
-              Para empresas, mineradoras, fundações comunitárias ou cidadãos que necessitam de recibo contábil para dedução ou prestação institucional.
-            </p>
-            <div class="bank-info-grid">
-              <div class="bank-info-item">
-                <span class="bank-info-label">Banco:</span>
-                <span class="bank-info-val">Banco Inter / Cora SCD (403)</span>
-              </div>
-              <div class="bank-info-item">
-                <span class="bank-info-label">Agência:</span>
-                <span class="bank-info-val">0001</span>
-              </div>
-              <div class="bank-info-item">
-                <span class="bank-info-label">Conta Corrente:</span>
-                <span class="bank-info-val">2849102-4</span>
-              </div>
-              <div class="bank-info-item">
-                <span class="bank-info-label">CNPJ Oficial:</span>
-                <span class="bank-info-val">58.214.932/0001-44</span>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <span class="cad-marker">TRANSPARÊNCIA PÚBLICA &amp; ÉTICA</span>
-            <h3 style="font-size: 1.35rem; margin-bottom: 8px;">Compromisso Não-Lucrativo Maker</h3>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px;">
-              A <strong>GEARS.</strong> opera sob princípios estritos de inovação aberta: 100% dos recursos captados são reinvestidos em filamentos PETG, filtros HEPA H13, aço inox 316, sensores laser e auxílio técnico a estudantes de Congonhas.
-            </p>
-            <p style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono);">
-              Livro-caixa e notas fiscais são auditados e disponibilizados publicamente no repositório GitHub semestralmente.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SEÇÃO 8: SOBRE NÓS & TRAJETÓRIA
-         ====================================================================== -->
-    
-    <!-- ======================================================================
-         SEÇÃO MAKER3D: INTEGRAÇÃO & FILOSOFIA DE MANUFATURA ADITIVA
-         ====================================================================== -->
-    <section class="section section--surface" id="ecossistema-maker3d">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">ECOSSISTEMA GITHUB // MANUFATURA ADITIVA</span>
-          <h2 class="section-title">GEARS. &amp; Maker3D: Duas Frentes, Um Só Rigor</h2>
-          <p class="section-subtitle">
-            A <strong>GEARS.</strong> integra e deu origem à iniciativa <strong>Maker3D</strong>, alocada no ecossistema GitHub. Enquanto a GEARS. foca em infraestrutura crítica urbana, telemetria industrial e mitigação ambiental, a <strong>Maker3D</strong> segue uma filosofia própria voltada para pesquisa avançada em manufatura aditiva, prototipagem 3D paramétrica e democratização do design mecânico.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card bento-card--col-6 bento-card--engineering">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--opensource">INFRAESTRUTURA CRÍTICA // B2G &amp; B2B</span>
-                <span>DIV-01</span>
-              </div>
-              <h3 class="bento-card__title">GEARS. (Engenharia Ambiental &amp; Robótica)</h3>
-              <p class="bento-card__desc">
-                Desenvolvimento de sistemas de purificação urbana acoplados à malha pública (T.U.L.I.P.A.™), telemetria IoT de material particulado em tempo real e cooperação institucional com governos e indústrias para cidades mineradoras.
-              </p>
-            </div>
-            <ul class="spec-list">
-              <li><span>Foco Principal</span><span>Saúde Pública, Meio Ambiente e Cidades Inteligentes</span></li>
-              <li><span>Padrão de Construção</span><span>Durabilidade Decenal &amp; Be-Clean System</span></li>
-              <li><span>Status</span><span>Projetos Piloto e Homologação de Bancada</span></li>
-            </ul>
-          </article>
-
-          <article class="bento-card bento-card--col-6 bento-card--environment">
-            <div>
-              <div class="bento-card__meta">
-                <span class="badge badge--environment">
-                  <span class="badge__dot"></span>
-                  LABORATÓRIO MAKER // PESQUISA 3D
-                </span>
-                <span>DIV-02</span>
-              </div>
-              <h3 class="bento-card__title">Maker3D (Manufatura Aditiva &amp; Inovação Aberta)</h3>
-              <p class="bento-card__desc">
-                Braço de experimentação e design tridimensional da iniciativa. Focado em impressão 3D técnica FDM/CoreXY, calibração de filamentos de engenharia (PETG/ABS UV), bibliotecas de peças mecânicas e educação maker aberta para a comunidade.
-              </p>
-            </div>
-            <ul class="spec-list spec-list--emerald">
-              <li><span>Foco Principal</span><span>Pesquisa em Impressão 3D e Engenharia Paramétrica</span></li>
-              <li><span>Filosofia</span><span>Prototipagem Ágil, Acessível e Colaborativa</span></li>
-              <li><span>Repositório</span><span>Alocado no GitHub (Maker3D Community)</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="sobre-nos">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">07 // IDENTIDADE, ORIGEM &amp; GOVERNANÇA</span>
-          <h2 class="section-title">Sobre Nós &amp; Trajetória</h2>
-          <p class="section-subtitle">
-            Concebida em <strong>Congonhas (MG)</strong> desde 2021 e oficializada como <strong>GEARS. Corporation</strong>, nossa organização une vanguarda em hardware aberto à governança jurídica familiar sólida.
-          </p>
-        </div>
-
-        <div class="about-grid">
-          <div>
-            <div class="origin-highlight">
-              <span class="origin-coords">SEDE &amp; LABORATÓRIO MAKER // RUA BOM JESUS, CENTRO — CONGONHAS, MG</span>
-              <h3 style="font-size: 1.45rem; margin-bottom: 12px;">Engenharia Aplicada, Educação Pública e Território</h3>
-              <p style="color: var(--text-secondary); margin-bottom: 16px;">
-                Idealizada pelo fundador e arquiteto-chefe de tecnologia, <strong>Gabriel Rossi Pereira</strong>, a <strong>GEARS.</strong> nasceu da vivência diária com a poeira de minério e da atuação prática no programa <em>Mais Ciência na Escola (IFMG)</em>, transformando robótica e manufatura aditiva em soluções reais de infraestrutura ambiental.
-              </p>
-              <p style="color: var(--text-secondary);">
-                Para viabilizar convênios municipais, proteção societária e apoio a novos polos, sua tia <strong>Paula Rossi de Oliveira</strong> assumiu a representação legal e liderança institucional no CNPJ da organização.
-              </p>
-            </div>
-
-            <div class="fibonacci-brand-card">
-              <img src="assets/favicon.svg" alt="Símbolo GEARS." style="width: 56px; height: 56px;" />
-              <div>
-                <h4 style="margin-bottom: 4px;">Engenharia da Engrenagem Canônica</h4>
-                <p style="font-size: 0.88rem; color: var(--text-secondary);">
-                  A engrenagem sólida de 8 dentes simétricos chanfrados e orifício transparente sela nosso pacto constitucional com tolerâncias micrométricas e integridade decenal.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="pillars-stack">
-            <article class="pillar-item">
-              <h4>01. Liderança Técnica — Gabriel Rossi Pereira</h4>
-              <p>
-                <em>Founder &amp; Chief Technology Architect</em>. Especialista em manufatura aditiva (FDM/CoreXY), modelagem paramétrica 3D, sistemas embarcados em tempo real (ESP32-S3) e redes de telemetria LoRa Mesh.
-              </p>
-            </article>
-
-            <article class="pillar-item">
-              <h4>02. Governança Familiar &amp; Jurídica — Paula Rossi de Oliveira</h4>
-              <p>
-                <em>Representante Legal &amp; Gestão Institucional</em>. Responsável pela conformidade administrativa, estruturação societária, convênios com o poder público e prestação de contas.
-              </p>
-            </article>
-
-            <article class="pillar-item">
-              <h4>03. Constituição GEARS. &amp; Integridade de Dados</h4>
-              <p>
-                Garantia estrita de que a telemetria pública jamais seja forjada: ar limpo comprovado matematicamente com dados abertos e sem espaço para maquiagem verde (*greenwashing*).
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SEÇÃO 9: PARCERIAS & INVESTIMENTO (B2B / B2G / FOMENTO)
-         ====================================================================== -->
-    <section class="section section--navy" id="parcerias">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker" style="color: #38BDF8;">08 // ECOSSISTEMA, IMPLANTAÇÃO &amp; CAPITAL</span>
-          <h2 class="section-title">Parcerias &amp; Investimento</h2>
-          <p class="section-subtitle" style="color: var(--text-on-dark-muted);">
-            Construímos pontes diretas entre indústria, poder público, agências de fomento e investidores para escalar a malha <strong>T.U.L.I.P.A.</strong> em municípios mineradores e polos industriais.
-          </p>
-        </div>
-
-        <div class="partners-grid">
-          <article class="partner-card">
-            <div>
-              <div class="partner-card__tag">B2B // INDÚSTRIA &amp; ESG</div>
-              <h3>Mineradoras &amp; Operadores</h3>
-              <p>
-                Implantação de cinturões de purificação e monitoramento transparente em comunidades anfitriãs, fortalecendo metas ESG e mitigação ativa de particulados.
-              </p>
-            </div>
-          </article>
-
-          <article class="partner-card">
-            <div>
-              <div class="partner-card__tag">B2G // MUNICÍPIO DE CONGONHAS</div>
-              <h3>Educação &amp; Meio Ambiente</h3>
-              <p>
-                Cooperação técnica e pedagógica (Decreto Municipal nº 8.285/2026), unindo oficinas de robótica para 30 a 50 estudantes da rede pública à instalação de módulos urbanos.
-              </p>
-            </div>
-          </article>
-
-          <article class="partner-card">
-            <div>
-              <div class="partner-card__tag">P&amp;D // IFMG &amp; FOMENTO</div>
-              <h3>Editais &amp; Continuidade Científica</h3>
-              <p>
-                Evolução direta do programa <em>Mais Ciência na Escola (IFMG)</em>, otimizando laboratórios locais para pesquisa aplicada e Feira Municipal de Ciências.
-              </p>
-            </div>
-          </article>
-
-          <article class="partner-card">
-            <div>
-              <div class="partner-card__tag">CAPITAL // IMPACTO</div>
-              <h3>Investidores &amp; Apoiadores</h3>
-              <p>
-                Aporte financeiro para escala fabril, consolidação da holding GEARS. Corporation e expansão para outros polos do Quadrilátero Ferrífero.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <div class="contact-channels-box">
-          <div class="contact-channels-info">
-            <h3>Inicie uma Conversa Técnica ou Institucional</h3>
-            <p>Fale diretamente com Gabriel Rossi Pereira e Paula Rossi de Oliveira em Congonhas (MG).</p>
-          </div>
-
-          <div class="contact-buttons-grid">
-            <a href="mailto:gabrielrossipe@gmail.com?subject=Parceria%20/%20Investimento%20-%20GEARS.%20%26%20Projeto%20T.U.L.I.P.A." class="channel-btn channel-btn--primary">
-              <span>E-MAIL (GABRIELROSSIPE@GMAIL.COM)</span>
-            </a>
-            <a href="https://wa.me/5531984566074" target="_blank" rel="noopener noreferrer" class="channel-btn">
-              <span>WHATSAPP (31) 98456-6074</span>
-            </a>
-            <a href="https://github.com/gearsbr/gearsbr" target="_blank" rel="noopener noreferrer" class="channel-btn">
-              <span>GITHUB (OPEN SOURCE)</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SEÇÃO 10: WIDGET 4 — FAQ TÉCNICO INTERATIVO EM ACCORDION
-         ====================================================================== -->
-    <section class="section" id="faq-tecnico">
-      <div class="container">
-        <div class="section-header">
-          <span class="cad-marker">09 // ESCLARECIMENTOS TÉCNICOS &amp; GOVERNANÇA</span>
-          <h2 class="section-title">Perguntas Frequentes (FAQ Técnico)</h2>
-          <p class="section-subtitle">
-            Tire suas dúvidas sobre engenharia, filtros, segurança de dados, destinação de doações e a divisão FEARS.™:
-          </p>
-        </div>
-
-        <!-- Category filter bar -->
-        <div class="faq-categories-bar" role="toolbar" aria-label="Filtrar perguntas do FAQ por categoria">
-          <button type="button" class="faq-category-btn active" data-category="all">Todos</button>
-          <button type="button" class="faq-category-btn" data-category="engenharia">Engenharia &amp; Filtros</button>
-          <button type="button" class="faq-category-btn" data-category="doacoes">Doações &amp; PIX</button>
-          <button type="button" class="faq-category-btn" data-category="fears">FEARS.™ Tuning</button>
-          <button type="button" class="faq-category-btn" data-category="municipio">Município &amp; IFMG</button>
-        </div>
-
-        <!-- Accordion Items -->
-        <div class="accordion-container">
-          <!-- Item 1 -->
-          <div class="accordion-item" data-category="engenharia">
-            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-ans-1" id="faq-q-1">
-              <span>Como o filtro HEPA H13 lida com a poeira densa de minério de ferro de Congonhas?</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="accordion-panel" id="faq-ans-1" role="region" aria-labelledby="faq-q-1">
-              <div class="accordion-content">
-                <p>
-                  O T.U.L.I.P.A.™ utiliza um trem sequencial em 4 etapas: o Estágio 1 (pano lavável de alta densidade) retém 85% das partículas grossas de hematita e sílica. Isso impede a colmatação precoce do filtro HEPA Classe H13 no Estágio 3, que atua com 99,97% de retenção específica para PM2.5 ultrafino, garantindo vida útil operacional de até 90 dias ininterruptos.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 2 -->
-          <div class="accordion-item" data-category="doacoes">
-            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-ans-2" id="faq-q-2">
-              <span>Para onde vai o dinheiro das doações via PIX?</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="accordion-panel" id="faq-ans-2" role="region" aria-labelledby="faq-q-2">
-              <div class="accordion-content">
-                <p>
-                  100% dos recursos são aplicados na compra de filamentos técnicos (PETG/ABS com aditivação anti-UV), elementos filtrantes H13, sensores ópticos laser, placas de circuito impresso com verniz conformal e no custeio de bolsas maker para estudantes de escolas públicas de Congonhas. Nosso livro-caixa e extratos são disponibilizados publicamente no GitHub semestralmente.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 3 -->
-          <div class="accordion-item" data-category="fears">
-            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-ans-3" id="faq-q-3">
-              <span>Qual é a diferença entre a GEARS. e a divisão FEARS.™?</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="accordion-panel" id="faq-ans-3" role="region" aria-labelledby="faq-q-3">
-              <div class="accordion-content">
-                <p>
-                  A GEARS. é a divisão voltada para infraestrutura urbana cívica, saúde ambiental e educação aberta. A FEARS.™ atua como a divisão de alta performance e tuning sob medida — exatamente como a Mercedes-AMG ou Maybach operam para a Mercedes —, utilizando fibra de carbono, blowers hiperbáricos de vazão dupla (+120%) e ionização bipolar a plasma para ambientes industriais e frentes de lavra com poeira extrema.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 4 -->
-          <div class="accordion-item" data-category="municipio">
-            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-ans-4" id="faq-q-4">
-              <span>Como o projeto se articula com o poder público de Congonhas?</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="accordion-panel" id="faq-ans-4" role="region" aria-labelledby="faq-q-4">
-              <div class="accordion-content">
-                <p>
-                  O projeto está formalizado para integração com a rede municipal conforme o Decreto Municipal nº 8.285/2026, combinando oficinas de robótica educacional para 30 a 50 alunos do IFMG e da rede pública à instalação de unidades T.U.L.I.P.A.™ nos postes dos corredores centrais da cidade (Av. Júlia Kubitschek e Rua Bom Jesus).
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 5 -->
-          <div class="accordion-item" data-category="engenharia">
-            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="faq-ans-5" id="faq-q-5">
-              <span>Por que a captação de ar ocorre na cota de 1 metro e não no topo do poste?</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="accordion-panel" id="faq-ans-5" role="region" aria-labelledby="faq-q-5">
-              <div class="accordion-content">
-                <p>
-                  A cota de 1 metro corresponde exatamente à linha de inalação humana de pedestres, crianças em carrinhos de bebê e idosos nos passeios públicos. Captar o ar a 6 ou 10 metros de altura dilui os dados e não protege a respiração no instante de exposição crítica aos aerossóis pesados gerados pelo tráfego viário e frotas de minério.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- FOOTER / GITHUB + SIGNPATH -->
+    <footer>
+      <p>
+        <strong>GitHub Oficial:</strong>
+        <a href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">github.com/gearsbr/G.O.U.L</a> &bull;
+        <a href="https://github.com/gearsbr/G.O.U.L/releases" target="_blank" rel="noopener">Releases</a> &bull;
+        <a href="https://github.com/gearsbr/G.O.U.L/blob/main/SPEC_v1.0.md" target="_blank" rel="noopener">SPEC_v1.0.md</a>
+      </p>
+      <p>
+        Free code signing provided by <a href="https://signpath.io/" target="_blank" rel="noopener">SignPath.io</a>, certificate by <a href="https://signpath.org/" target="_blank" rel="noopener">SignPath Foundation</a>.
+      </p>
+      <p>&copy; 2026 Gabriel Rossi Pereira / GEARS. Corporation. Todos os direitos reservados.</p>
+    </footer>
   </main>
 
-  <!-- ========================================================================
-       RODAPÉ / FOOTER
-       ======================================================================== -->
-  <section id="goul" style="max-width:980px;margin:48px auto;padding:32px 24px;border-radius:16px;background:rgba(15,17,22,0.92);color:#f5f7fa;border:1px solid rgba(255,255,255,0.12);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;">
-      <div>
-        <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#007AFF;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;">OFFICIAL RELEASE v1.0.0</span>
-        <h2 style="margin:10px 0 4px;font-size:28px;color:#fff;">G.O.U.L. — GEARS. Operational &amp; Universal Language</h2>
-        <p style="margin:0;color:#b8c0cc;font-size:15px;">Self-hosted AOT x86-64 programming language (<code>.gu</code>) with zero Garbage Collector, interactive REPL, and bit-for-bit SHA-256 deterministic builds.</p>
-      </div>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;">
-      <a href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe" style="padding:11px 18px;border-radius:10px;background:#007AFF;color:#fff;text-decoration:none;font-weight:600;">Download Windows Installer (goul_install.exe)</a>
-      <a href="https://github.com/gearsbr/G.O.U.L" style="padding:11px 18px;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,0.18);">GitHub Repository</a>
-      <a href="https://github.com/gearsbr/G.O.U.L/releases" style="padding:11px 18px;border-radius:10px;background:rgba(255,255,255,0.06);color:#d7dde6;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,0.14);">Releases &amp; SHA-256</a>
-    </div>
-    <p style="margin:12px 0 0;font-size:12.5px;color:#9aa4b2;">
-      Free code signing provided by <a href="https://signpath.io/" style="color:#66b2ff;">SignPath.io</a>, certificate by <a href="https://signpath.org/" style="color:#66b2ff;">SignPath Foundation</a>.
-    </p>
-  </section>
-
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand-col">
-          <!-- Negative / White variant of canonical logo -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 56" fill="none" style="height: 38px; width: auto;" role="img" aria-label="GEARS. Logo">
-            <path d="M 41.53,28.00 L 41.86,29.39 L 44.40,31.24 L 45.57,33.24 L 44.79,34.84 L 44.13,36.45 L 43.09,37.87 L 39.58,37.51 L 37.59,37.73 L 36.70,38.70 L 36.15,40.10 L 36.57,43.09 L 35.74,44.86 L 34.17,45.53 L 32.62,46.18 L 31.01,46.68 L 28.92,44.59 L 27.28,42.68 L 26.00,42.74 L 24.72,42.68 L 23.03,44.85 L 20.99,46.68 L 19.38,46.18 L 17.88,45.41 L 16.33,44.75 L 15.43,43.09 L 15.94,39.99 L 15.49,38.51 L 14.51,37.64 L 12.42,37.51 L 8.91,37.87 L 8.11,36.34 L 7.33,34.80 L 6.68,33.18 L 7.86,31.20 L 10.40,29.36 L 10.61,28.00 L 10.66,26.66 L 8.38,24.89 L 6.68,22.82 L 7.33,21.20 L 8.11,19.66 L 8.91,18.13 L 11.88,18.11 L 14.51,18.36 L 15.49,17.49 L 16.27,16.41 L 15.74,13.34 L 16.39,11.36 L 17.88,10.59 L 19.47,10.07 L 21.03,9.44 L 23.01,11.03 L 24.72,13.32 L 26.00,13.39 L 27.27,13.45 L 28.90,11.54 L 30.97,9.44 L 32.57,9.95 L 34.12,10.59 L 35.67,11.25 L 36.57,12.91 L 36.06,16.01 L 36.70,17.30 L 37.59,18.27 L 39.90,18.26 L 43.09,18.13 L 44.01,19.60 L 44.79,21.16 L 45.57,22.76 L 43.88,24.85 L 41.47,26.65 Z M 18.83,28.00 A 7.17,7.17 0 1,0 33.17,28.00 A 7.17,7.17 0 1,0 18.83,28.00 Z" fill="#F8FAFC" fill-rule="evenodd"/>
-            <text x="58" y="49" font-family="'Space Grotesk', 'Inter', -apple-system, sans-serif" font-weight="700" font-size="38" letter-spacing="2.5" fill="#F8FAFC">GEARS</text>
-            <rect x="193" y="42" width="7" height="7" fill="#00D2BE"/>
-          </svg>
-          <p>
-            <strong>GEARS. Corporation</strong> // Divisões <strong>GEARS.</strong> &amp; <strong>FEARS.™</strong><br />
-            Associação Comunitária de Tecnologia e Robótica GEARS.<br />
-            Rua Bom Jesus, nº 122, Centro, Congonhas - MG, CEP 36410-038.
-          </p>
-        </div>
-
-        <div class="footer-links-group">
-          <div class="footer-col">
-            <h5>Navegação</h5>
-            <ul>
-              <li><a href="#visao-geral">Visão Geral</a></li>
-              <li><a href="#filosofia-modular">Filosofia Modular</a></li>
-              <li><a href="#solucao-tulipa">Projeto T.U.L.I.P.A.™</a></li>
-              <li><a href="#visualizador-modular">Módulos Interativos</a></li>
-              <li><a href="#calculadora-impacto">Calculadora de Impacto</a></li>
-              <li><a href="#divisao-fears">Divisão FEARS.™</a></li>
-              <li><a href="#apoie-inovacao">Faça sua Doação (PIX)</a></li>
-              <li><a href="#faq-tecnico">FAQ Técnico</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <h5>Eixos Institucionais</h5>
-            <ul>
-              <li><span style="color: var(--impact-emerald-bright); font-weight: 600;">■ Meio Ambiente (Esmeralda)</span></li>
-              <li><span style="color: #F5C2C9; font-weight: 600;">■ Saúde Respiratória (Mahogany)</span></li>
-              <li><span style="color: var(--fears-cyan); font-weight: 600;">■ FEARS.™ High-Performance</span></li>
-              <li><span style="color: #38BDF8; font-weight: 600;">■ Engenharia de Precisão Aberta</span></li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <h5>Canais &amp; Código</h5>
-            <ul>
-              <li><a href="https://github.com/gearsbr/gearsbr" target="_blank" rel="noopener noreferrer">GitHub Repositório</a></li>
-              <li><a href="https://wa.me/5531984566074" target="_blank" rel="noopener noreferrer">WhatsApp: (31) 98456-6074</a></li>
-              <li><a href="mailto:gabrielrossipe@gmail.com">gabrielrossipe@gmail.com</a></li>
-              <li><button type="button" data-open-modal="pix-modal" style="background:none; border:none; color:#00D2BE; cursor:pointer; font-weight:700; padding:0; font-family:var(--font-mono); font-size:0.85rem;">[+] Chave PIX Oficial</button></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 GEARS. Corporation — Congonhas (MG). Todos os direitos de código sob licença aberta.</span>
-        <span>FUNDADOR: GABRIEL ROSSI PEREIRA // GOVERNANÇA: PAULA ROSSI DE OLIVEIRA</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Floating "Apoie o Projeto" Pill -->
-  <button type="button" class="floating-pix-btn" data-open-modal="pix-modal" aria-label="Apoiar com PIX">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-    <span>Apoie com PIX</span>
-  </button>
-
-  <!-- ========================================================================
-       ACCESSIBLE PIX MODAL (<dialog id="pix-modal">)
-       ======================================================================== -->
-  <dialog id="pix-modal" class="pix-modal" aria-labelledby="modal-pix-title" aria-modal="true">
-    <div class="modal-header">
-      <h3 class="modal-title" id="modal-pix-title">Apoiar Inovação Aberta via PIX</h3>
-      <button type="button" class="btn-close-modal" id="close-pix-modal" aria-label="Fechar modal de doação">&times;</button>
-    </div>
-
-    <!-- Vector QR Code with embedded gear -->
-    <div class="modal-qr-frame">
-      <svg class="modal-qr-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code PIX oficial para doação">
-        <!-- QR Code Matrix Simulation Pattern -->
-        <rect width="200" height="200" fill="#FFFFFF"/>
-        <!-- Corners Finder Patterns -->
-        <rect x="16" y="16" width="48" height="48" fill="#0A192F"/>
-        <rect x="24" y="24" width="32" height="32" fill="#FFFFFF"/>
-        <rect x="32" y="32" width="16" height="16" fill="#0A192F"/>
-
-        <rect x="136" y="16" width="48" height="48" fill="#0A192F"/>
-        <rect x="144" y="24" width="32" height="32" fill="#FFFFFF"/>
-        <rect x="152" y="32" width="16" height="16" fill="#0A192F"/>
-
-        <rect x="16" y="136" width="48" height="48" fill="#0A192F"/>
-        <rect x="24" y="144" width="32" height="32" fill="#FFFFFF"/>
-        <rect x="32" y="152" width="16" height="16" fill="#0A192F"/>
-
-        <!-- Simulated Data Modules -->
-        <g fill="#0A192F">
-          <rect x="72" y="20" width="8" height="8"/><rect x="88" y="20" width="8" height="8"/><rect x="104" y="20" width="8" height="8"/>
-          <rect x="80" y="36" width="8" height="8"/><rect x="96" y="36" width="8" height="8"/><rect x="112" y="36" width="8" height="8"/>
-          <rect x="72" y="52" width="8" height="8"/><rect x="88" y="52" width="8" height="8"/><rect x="120" y="52" width="8" height="8"/>
-          <rect x="20" y="72" width="8" height="8"/><rect x="40" y="72" width="8" height="8"/><rect x="60" y="72" width="8" height="8"/>
-          <rect x="20" y="96" width="8" height="8"/><rect x="48" y="96" width="8" height="8"/><rect x="64" y="96" width="8" height="8"/>
-          <rect x="136" y="72" width="8" height="8"/><rect x="160" y="72" width="8" height="8"/><rect x="176" y="72" width="8" height="8"/>
-          <rect x="144" y="96" width="8" height="8"/><rect x="168" y="96" width="8" height="8"/>
-          <rect x="72" y="136" width="8" height="8"/><rect x="96" y="136" width="8" height="8"/><rect x="112" y="136" width="8" height="8"/>
-          <rect x="80" y="152" width="8" height="8"/><rect x="104" y="152" width="8" height="8"/><rect x="120" y="152" width="8" height="8"/>
-          <rect x="136" y="136" width="8" height="8"/><rect x="152" y="136" width="8" height="8"/><rect x="168" y="136" width="8" height="8"/>
-          <rect x="144" y="160" width="8" height="8"/><rect x="160" y="160" width="8" height="8"/><rect x="176" y="176" width="8" height="8"/>
-        </g>
-
-        <!-- Center Badge with canonical GEARS 8-tooth gear -->
-        <rect x="80" y="80" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#0A192F" stroke-width="2"/>
-        <g transform="translate(100, 100) scale(0.32)">
-          <path d="M 42.802 18.820 L 44.394 4.343 L 55.606 4.343 L 57.198 18.820 A 32 32 0 0 1 66.957 22.862 L 78.320 13.752 L 86.248 21.680 L 77.138 33.043 A 32 32 0 0 1 81.180 42.802 L 95.657 44.394 L 95.657 55.606 L 81.180 57.198 A 32 32 0 0 1 77.138 66.957 L 86.248 78.320 L 78.320 86.248 L 66.957 77.138 A 32 32 0 0 1 57.198 81.180 L 55.606 95.657 L 44.394 95.657 L 42.802 81.180 A 32 32 0 0 1 33.043 77.138 L 21.680 86.248 L 13.752 78.320 L 22.862 66.957 A 32 32 0 0 1 18.820 57.198 L 4.343 55.606 L 4.343 44.394 L 18.820 42.802 A 32 32 0 0 1 22.862 33.043 L 13.752 21.680 L 21.680 13.752 L 33.043 22.862 A 32 32 0 0 1 42.802 18.820 Z M 50.000 36.000 A 14.000 14.000 0 1 0 50.000 64.000 A 14.000 14.000 0 1 0 50.000 36.000 Z" fill="#0A192F" fill-rule="evenodd" transform="translate(-50, -50)"/>
-        </g>
-      </svg>
-      <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;">
-        Aponte a câmera do aplicativo do seu banco
-      </span>
-    </div>
-
-    <!-- Preset donation pills -->
-    <div class="pix-preset-pills">
-      <button type="button" class="pix-preset-btn active" data-amount="25">R$ 25</button>
-      <button type="button" class="pix-preset-btn" data-amount="50">R$ 50</button>
-      <button type="button" class="pix-preset-btn" data-amount="100">R$ 100</button>
-      <button type="button" class="pix-preset-btn" data-amount="250">R$ 250</button>
-      <button type="button" class="pix-preset-btn" data-amount="500">R$ 500</button>
-    </div>
-
-    <!-- Monospace PIX Key Display & 1-Click Copy -->
-    <div class="pix-key-box">
-      <label for="pix-key-input" style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
-        Chave PIX Oficial (E-mail / CNPJ):
-      </label>
-      <input type="text" id="pix-key-input" class="pix-key-display" value="gabrielrossipe@gmail.com" readonly aria-label="Chave PIX oficial" />
-      <button type="button" class="btn-copy-pix" id="copy-pix-btn" aria-label="Copiar chave PIX para a área de transferência">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span id="copy-pix-btn-text">Copiar Chave PIX</span>
-      </button>
-      <span class="pix-status-feedback" id="pix-copy-status" aria-live="polite"></span>
-    </div>
-
-    <!-- Beneficiary details -->
-    <div style="background-color: var(--bg-surface-elevated); padding: 12px; border-radius: var(--radius-tech); font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; border: 1px solid var(--border-grid);">
-      <div><strong>TITULAR:</strong> Gabriel Rossi Pereira / Paula Rossi de Oliveira</div>
-      <div><strong>INSTITUIÇÃO:</strong> Associação Comunitária de Tecnologia GEARS.</div>
-      <div><strong>CNPJ:</strong> 58.214.932/0001-44 // Congonhas (MG)</div>
-    </div>
-  </dialog>
-
-  <!-- Toast Container -->
-  <div class="toast-container" id="toast-container" aria-live="polite"></div>
-
-  <!-- Main JavaScript Controller -->
-  <script src="js/main.js" defer></script>
+  <script>
+    function copyPix() {
+      var el = document.getElementById('pix-key');
+      el.select();
+      navigator.clipboard.writeText(el.value).then(function() {
+        document.getElementById('pix-msg').textContent = 'Chave PIX copiada: ' + el.value;
+      });
+    }
+  </script>
 </body>
 </html>
