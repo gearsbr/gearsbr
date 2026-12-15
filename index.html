@@ -5,26 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GEARS. — G.O.U.L. Programming Language (v1.0.0)</title>
   <style>
-    /* GEARS. Brand System: Pure Black Main + Cyan/Blue Dev Accent + Concentric Corners (Outer = Inner + Padding) */
+    /* GEARS. Unified Brand System:
+       - Clean White Base (#FFFFFF) + Deep Black (#0B0D12) + GEARS Blue/Cyan (#007AFF / #00B8FF)
+       - Concentric Corners (Outer Radius = Inner Radius + Padding)
+       - Trapezoid Badges & Buttons (inspired by GEARS 8-tooth gear geometry, zero pills)
+    */
     :root {
-      --black: #000000;
-      --surface: #0A0D12;
-      --card: #10151E;
-      --cyan: #00D4FF;
-      --blue: #007AFF;
-      --ice: #E6F7FF;
-      --text: #FFFFFF;
-      --muted: #8E99A8;
-      --border: rgba(0, 212, 255, 0.16);
-      --border-soft: rgba(255, 255, 255, 0.08);
+      --bg-white: #FFFFFF;
+      --bg-soft: #F4F7FB;
+      --surface-tint: #EAF2FF;
+      --ink-black: #0B0D12;
+      --ink-muted: #4B5565;
+      --gears-blue: #007AFF;
+      --gears-cyan: #00B8FF;
+      --border-light: rgba(11, 13, 18, 0.10);
+      --border-blue: rgba(0, 122, 255, 0.22);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: var(--black);
-      color: var(--text);
+      background: var(--bg-white);
+      color: var(--ink-black);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -33,109 +36,164 @@
     /* Top Nav */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-light);
     }
     .nav-bar {
       max-width: 1020px; margin: 0 auto; padding: 14px 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
-    .brand span { color: var(--cyan); }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--ink-black); text-decoration: none; }
+    .brand span { color: var(--gears-blue); }
     .nav-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
-    .nav-links a:hover { color: var(--cyan); }
-    .nav-gh {
-      padding: 7px 14px; border-radius: 999px;
-      background: rgba(0, 212, 255, 0.12);
-      border: 1px solid rgba(0, 212, 255, 0.35);
-      color: var(--cyan) !important;
-    }
+    .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--gears-blue); }
 
-    /* Concentric Containers */
-    section { margin-top: 36px; }
+    /* Trapezoid Geometric Shape (replaces pills) */
+    .trap-badge {
+      display: inline-block;
+      padding: 7px 22px;
+      background: linear-gradient(135deg, var(--gears-blue) 0%, var(--gears-cyan) 100%);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 100%, 0% 100%);
+    }
+    .trap-nav {
+      display: inline-block;
+      padding: 7px 18px;
+      background: var(--ink-black);
+      color: #FFFFFF !important;
+      font-size: 13px;
+      font-weight: 700;
+      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 100%, 0% 100%);
+    }
+    .trap-nav:hover { background: var(--gears-blue); }
+
+    /* Concentric Containers (Outer 28px = Inner 18px + Padding 10px) */
+    section { margin-top: 32px; }
     .shell {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
       border-radius: 28px;
-      padding: 12px;
+      padding: 10px;
     }
-    .shell--accent { border-color: var(--border); }
+    .shell--blue {
+      background: var(--surface-tint);
+      border-color: var(--border-blue);
+    }
     .inner {
-      background: linear-gradient(160deg, #0E131D 0%, #06080C 100%);
-      border-radius: 16px; /* Concentric: 28 - 12 = 16px */
-      padding: 36px 32px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: var(--bg-white);
+      border-radius: 18px; /* Concentric: 28 - 10 = 18px */
+      padding: 34px 30px;
+      border: 1px solid rgba(11, 13, 18, 0.06);
     }
 
-    .badge {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      background: rgba(0, 212, 255, 0.12);
-      border: 1px solid rgba(0, 212, 255, 0.35);
-      color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: .05em;
+    h1 { font-size: clamp(36px, 5vw, 54px); margin: 16px 0 12px; letter-spacing: -0.03em; line-height: 1.08; color: var(--ink-black); }
+    h2 { font-size: 26px; margin: 0 0 12px; letter-spacing: -0.02em; color: var(--ink-black); }
+    h3 { font-size: 17px; margin: 0 0 8px; color: var(--ink-black); }
+    p { margin: 0 0 14px; color: var(--ink-muted); }
+    strong { color: var(--ink-black); }
+    code {
+      color: var(--gears-blue);
+      background: var(--surface-tint);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.92em;
     }
-    h1 { font-size: clamp(34px, 5vw, 52px); margin: 16px 0 12px; letter-spacing: -0.03em; line-height: 1.1; }
-    h2 { font-size: 26px; margin: 0 0 14px; letter-spacing: -0.02em; }
-    h3 { font-size: 17px; margin: 0 0 8px; color: var(--ice); }
-    p { margin: 0 0 14px; color: var(--muted); }
-    strong { color: var(--ice); }
-    code { color: var(--cyan); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.94em; }
 
-    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    .btn {
-      padding: 12px 20px; border-radius: 12px; text-decoration: none;
-      font-weight: 700; font-size: 14.5px; cursor: pointer; border: none;
-      display: inline-flex; align-items: center; gap: 8px;
+    /* Trapezoid Action Buttons */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn-trap {
+      padding: 13px 26px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 100%, 0% 100%);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 100%); color: #000; }
-    .btn-sec { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.14); }
+    .btn-trap:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-blue { background: linear-gradient(135deg, var(--gears-blue) 0%, var(--gears-cyan) 100%); color: #FFFFFF; }
+    .btn-black { background: var(--ink-black); color: #FFFFFF; }
+    .btn-light { background: var(--surface-tint); color: var(--gears-blue); }
 
-    /* Grids */
+    /* Concentric Feature Cards (Outer 22px = Inner 14px + Padding 8px) */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
     .card-shell {
-      background: var(--surface); border: 1px solid var(--border-soft);
-      border-radius: 22px; padding: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 8px;
     }
     .card {
-      background: var(--card); border-radius: 14px; /* Concentric: 22 - 8 = 14px */
-      padding: 20px; height: 100%;
+      background: var(--bg-white);
+      border-radius: 14px; /* Concentric: 22 - 8 = 14px */
+      padding: 20px;
+      height: 100%;
+      border: 1px solid rgba(11, 13, 18, 0.05);
     }
     .card p { font-size: 14px; margin: 0; }
 
     /* Roadmap */
     .rm-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
     .rm-item {
-      background: var(--card); border-radius: 14px; padding: 14px 18px;
-      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 14px 18px;
+      border: 1px solid var(--border-light);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .tag-done { color: var(--cyan); font-weight: 700; font-size: 12.5px; }
-    .tag-next { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+    .trap-tag {
+      padding: 4px 14px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
+      clip-path: polygon(7px 0%, calc(100% - 7px) 0%, 100% 100%, 0% 100%);
+    }
+    .tag-done { background: var(--gears-blue); color: #FFFFFF; }
+    .tag-verify { background: var(--ink-black); color: var(--gears-cyan); }
+    .tag-next { background: #DDE6F2; color: var(--ink-black); }
+
+    /* Code Block (Dark Dev Accent Card inside Concentric Shell) */
+    .code-shell {
+      margin-top: 20px;
+      background: #0B0D12;
+      border-radius: 22px;
+      padding: 8px;
+    }
+    pre {
+      margin: 0;
+      background: #111620;
+      border-radius: 14px; /* Concentric: 22 - 8 = 14px */
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13.5px;
+      color: #E6F4FF;
+    }
+    pre code { background: transparent; color: #E6F4FF; padding: 0; }
+    .kw { color: var(--gears-cyan); font-weight: 600; }
+    .cm { color: #7C8B9E; }
 
     /* PIX Box */
-    .pix-row {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px;
-    }
+    .pix-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
     .pix-input {
       flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 12px;
-      background: #05070A; color: var(--cyan); border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px;
+      background: var(--bg-soft); color: var(--ink-black); border: 1px solid var(--border-blue);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px; font-weight: 600;
     }
-    #pix-msg { font-size: 13px; color: var(--cyan); font-weight: 600; }
-
-    /* Code */
-    pre {
-      margin: 16px 0 0; background: #040609; border-radius: 14px; padding: 18px;
-      border: 1px solid var(--border-soft); overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; color: var(--ice);
-    }
+    #pix-msg { font-size: 13px; color: var(--gears-blue); font-weight: 700; }
 
     footer {
-      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border-soft);
-      font-size: 13px; color: var(--muted);
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border-light);
+      font-size: 13px; color: var(--ink-muted);
     }
-    footer a { color: var(--cyan); text-decoration: none; }
+    footer a { color: var(--gears-blue); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -149,7 +207,7 @@
         <a href="#roadmap">Roadmap</a>
         <a href="#apoie-pix">Apoie com PIX</a>
         <a href="goul/">/goul</a>
-        <a class="nav-gh" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">GitHub &nearr;</a>
+        <a class="trap-nav" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">GitHub &nearr;</a>
       </div>
     </nav>
   </header>
@@ -157,25 +215,27 @@
   <main class="wrap">
     <!-- VISÃO GERAL -->
     <section id="visao-geral">
-      <div class="shell shell--accent">
+      <div class="shell shell--blue">
         <div class="inner">
-          <span class="badge">G.O.U.L. v1.0.0 &bull; SELF-HOSTED + ALIB BUILT-IN</span>
+          <span class="trap-badge">G.O.U.L. v1.0.0 &bull; ALIB INTEGRADO</span>
           <h1>G.O.U.L.</h1>
           <p>
             <strong>GEARS. Operational &amp; Universal Language</strong> — linguagem de programação compilada (AOT), estaticamente tipada, 100% autossuficiente (<em>self-hosted</em>) e sem Garbage Collector para Windows x86-64. Extensão oficial <code>.gu</code>, binário unificado <code>goul.exe</code> (REPL + runner + compilador), biblioteca padrão <code>std/goul_std.gu</code> e pacotes <code>Alib</code> integrados.
           </p>
           <div class="btns">
-            <a class="btn btn-primary" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Baixar Instalador (goul_install.exe)</a>
-            <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.zip">Pacote ZIP (Win64)</a>
-            <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">Repositório GitHub</a>
+            <a class="btn-trap btn-blue" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Baixar Instalador (goul_install.exe)</a>
+            <a class="btn-trap btn-black" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.zip">Pacote ZIP (Win64)</a>
+            <a class="btn-trap btn-light" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">Repositório GitHub</a>
           </div>
-          <pre><code>// G.O.U.L. v1.0.0 — Compilação nativa x86-64 com Alib integrado
-import goul_std;
-Alib import gears_math;
+          <div class="code-shell">
+            <pre><code><span class="cm">// G.O.U.L. v1.0.0 — Compilação nativa x86-64 com Alib integrado</span>
+<span class="kw">import</span> goul_std;
+<span class="kw">Alib import</span> gears_math;
 
-fn main() -&gt; i64 {
-    return gears_clamp(gears_lerp(10, 50, 80), 0, 100); // 42
+<span class="kw">fn</span> main() -&gt; i64 {
+    <span class="kw">return</span> gears_clamp(gears_lerp(10, 50, 80), 0, 100); <span class="cm">// 42</span>
 }</code></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -185,7 +245,7 @@ fn main() -&gt; i64 {
       <div class="shell">
         <div class="inner">
           <h2>Filosofia</h2>
-          <p>O G.O.U.L. foi projetado do zero para eliminar camadas pesadas e entregar controle total de engenharia com sintaxe limpa.</p>
+          <p>Projetado do zero para entregar controle total de engenharia com sintaxe limpa e binários nativos minúsculos.</p>
           <div class="grid">
             <div class="card-shell"><div class="card">
               <h3>Zero Dependências</h3>
@@ -193,11 +253,11 @@ fn main() -&gt; i64 {
             </div></div>
             <div class="card-shell"><div class="card">
               <h3>Memória Determinística</h3>
-              <p>Sem Garbage Collector. Stack frames dinâmicos alinhados a 16 bytes, escopo léxico por bloco e alocadores Arena/Heap em <code>std/goul_std.gu</code>.</p>
+              <p>Zero Garbage Collector. Stack frames dinâmicos alinhados a 16 bytes, escopo léxico por bloco e alocadores Arena/Heap em <code>std/goul_std.gu</code>.</p>
             </div></div>
             <div class="card-shell"><div class="card">
-              <h3>Pronto para Usar</h3>
-              <p>Um único binário <code>goul.exe</code> abre o terminal interativo <code>&gt;&gt;&gt;</code>, roda arquivos <code>.gu</code> diretamente ou compila executáveis nativos minúsculos.</p>
+              <h3>Binário Unificado</h3>
+              <p>Um único <code>goul.exe</code> abre o terminal interativo <code>&gt;&gt;&gt;</code>, executa arquivos <code>.gu</code> diretamente ou compila executáveis nativos standalone.</p>
             </div></div>
           </div>
         </div>
@@ -213,7 +273,10 @@ fn main() -&gt; i64 {
             O projeto <strong>G.O.U.L.</strong> é mantido pela <strong>GEARS. Corporation</strong> (<em>Global Engineering &amp; Advanced Robotic Systems</em>), fundada por <strong>Gabriel Rossi Pereira</strong>.
           </p>
           <p>
-            Nossa missão é construir uma base de software aberto, transparente e auditável — desde o compilador bootstrap em x86-64 puro (<code>stage0</code>) até o compilador auto-hospedado (<code>stage1.gu</code>) e a suíte de bibliotecas nativas <code>Alib</code>, com especificação aberta (<code>SPEC_v1.0.md</code>) e verificação contínua via GitHub Actions.
+            Nossa missão é manter uma base de software aberto, auditável e determinística — do bootstrap em x86-64 puro (<code>stage0</code>) ao compilador auto-hospedado (<code>stage1.gu</code>) e à suíte <code>Alib</code>, com especificação congelada (<code>SPEC_v1.0.md</code>) e CI contínuo no GitHub Actions.
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>Assinatura Digital &amp; Verificação:</strong> Free code signing provided by <a href="https://signpath.io/" target="_blank" rel="noopener" style="color:var(--gears-blue);font-weight:700;">SignPath.io</a>, certificate by <a href="https://signpath.org/" target="_blank" rel="noopener" style="color:var(--gears-blue);font-weight:700;">SignPath Foundation</a>.
           </p>
         </div>
       </div>
@@ -227,19 +290,19 @@ fn main() -&gt; i64 {
           <ul class="rm-list">
             <li class="rm-item">
               <span><strong>v1.0.0 — Release Oficial Win64</strong> (<code>.gu</code>, REPL, erros <code>arquivo:linha:coluna</code>, <code>import</code> com deduplicação, <code>std</code>, <code>Alib</code> integrado, 11 testes + CI)</span>
-              <span class="tag-done">CONCLUÍDO</span>
+              <span class="trap-tag tag-done">CONCLUÍDO</span>
             </li>
             <li class="rm-item">
-              <span><strong>Assinatura Digital Open-Source</strong> (integração contínua com SignPath Foundation no GitHub Actions)</span>
-              <span class="tag-next">EM VERIFICAÇÃO</span>
+              <span><strong>Verificação SignPath.io / SignPath Foundation</strong> (assinatura digital open-source automatizada no GitHub Actions)</span>
+              <span class="trap-tag tag-verify">EM VERIFICAÇÃO</span>
             </li>
             <li class="rm-item">
-              <span><strong>v1.1 — Multi-Target Estável</strong> (estabilização completa de <code>--target=linux64</code> ELF64 e <code>--target=atom-os</code>)</span>
-              <span class="tag-next">PLANEJADO</span>
+              <span><strong>v1.1 — Multi-Target Estável</strong> (estabilização de <code>--target=linux64</code> ELF64 e <code>--target=atom-os</code>)</span>
+              <span class="trap-tag tag-next">PLANEJADO</span>
             </li>
             <li class="rm-item">
               <span><strong>v1.2 — Unidades Físicas Estáticas</strong> (verificação dimensional em compilação: <code>mm</code>, <code>sec</code>, <code>deg_c</code>, <code>vec3&lt;T&gt;</code>)</span>
-              <span class="tag-next">PLANEJADO</span>
+              <span class="trap-tag tag-next">PLANEJADO</span>
             </li>
           </ul>
         </div>
@@ -248,15 +311,15 @@ fn main() -&gt; i64 {
 
     <!-- APOIE COM PIX -->
     <section id="apoie-pix">
-      <div class="shell shell--accent">
+      <div class="shell shell--blue">
         <div class="inner">
           <h2>Apoie com PIX</h2>
           <p>
-            O G.O.U.L. é gratuito e open-source. Seu apoio via PIX ajuda a financiar infraestrutura, certificados de assinatura digital e o desenvolvimento contínuo do compilador e da biblioteca <code>Alib</code>.
+            O G.O.U.L. é gratuito e open-source. Seu apoio via PIX financia infraestrutura, assinatura digital e o desenvolvimento contínuo do compilador e da biblioteca <code>Alib</code>.
           </p>
           <div class="pix-row">
             <input id="pix-key" class="pix-input" type="text" value="gabrielrossipe@gmail.com" readonly aria-label="Chave PIX oficial" />
-            <button type="button" class="btn btn-primary" onclick="copyPix()">Copiar Chave PIX</button>
+            <button type="button" class="btn-trap btn-blue" onclick="copyPix()">Copiar Chave PIX</button>
           </div>
           <p id="pix-msg" style="margin-top:10px;min-height:20px;"></p>
         </div>
