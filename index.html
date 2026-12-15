@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GEARS. — G.O.U.L. Programming Language (v1.0.0)</title>
   <style>
-    /* GEARS. Unified Brand System:
-       - Clean White Base (#FFFFFF) + Deep Black (#0B0D12) + GEARS Blue/Cyan (#007AFF / #00B8FF)
-       - Concentric Corners (Outer Radius = Inner Radius + Padding)
-       - Trapezoid Badges & Buttons (inspired by GEARS 8-tooth gear geometry, zero pills)
+    /* GEARS. Aerospace / Glass Cockpit Brand System:
+       1. Fuselage White (#FFFFFF) + Brushed Aluminum (#F2F5F9) + Cockpit Dark (#0B0D12) + HUD Cyan/Blue (#007AFF / #00C8FF)
+       2. Rounded Trapezoids (SVG gooey corner-rounding filter -> smooth curved corners, zero sharp points)
+       3. Concentric Corners (Outer = Inner + Padding) + Flight Stencil Section Codes (01 // ... 05 //)
+       4. Minimalist Flight Telemetry Bar
     */
     :root {
       --bg-white: #FFFFFF;
-      --bg-soft: #F4F7FB;
-      --surface-tint: #EAF2FF;
+      --bg-alu: #F2F5F9;
+      --surface-tint: #EAF3FF;
       --ink-black: #0B0D12;
-      --ink-muted: #4B5565;
+      --ink-muted: #4A5568;
       --gears-blue: #007AFF;
-      --gears-cyan: #00B8FF;
-      --border-light: rgba(11, 13, 18, 0.10);
-      --border-blue: rgba(0, 122, 255, 0.22);
+      --gears-cyan: #00C8FF;
+      --panel-line: rgba(11, 13, 18, 0.11);
+      --panel-blue: rgba(0, 122, 255, 0.24);
+      --mono: ui-monospace, SFMono-Regular, Consolas, "JetBrains Mono", monospace;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -33,12 +35,33 @@
     }
     .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px 80px; }
 
+    /* 4. Minimalist Flight Telemetry Strip */
+    .telemetry-bar {
+      background: var(--ink-black);
+      color: #C9D6E8;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(0, 200, 255, 0.25);
+    }
+    .telemetry-inner {
+      max-width: 1020px; margin: 0 auto; padding: 7px 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .tel-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gears-cyan); margin-right: 6px; vertical-align: middle;
+      box-shadow: 0 0 8px var(--gears-cyan);
+    }
+    .tel-hi { color: var(--gears-cyan); font-weight: 700; }
+
     /* Top Nav */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--panel-line);
     }
     .nav-bar {
       max-width: 1020px; margin: 0 auto; padding: 14px 20px;
@@ -47,23 +70,25 @@
     .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--ink-black); text-decoration: none; }
     .brand span { color: var(--gears-blue); }
     .nav-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 13.5px; font-weight: 600; }
     .nav-links a:hover { color: var(--gears-blue); }
 
-    /* Trapezoid Geometric Shape (replaces pills) */
+    /* 2. Rounded Trapezoid System (curved corners via SVG filter #round-trap) */
+    .trap-wrap { display: inline-block; filter: url(#round-trap); }
     .trap-badge {
       display: inline-block;
-      padding: 7px 22px;
+      padding: 8px 24px;
       background: linear-gradient(135deg, var(--gears-blue) 0%, var(--gears-cyan) 100%);
       color: #FFFFFF;
-      font-size: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 100%, 0% 100%);
     }
     .trap-nav {
       display: inline-block;
-      padding: 7px 18px;
+      padding: 8px 20px;
       background: var(--ink-black);
       color: #FFFFFF !important;
       font-size: 13px;
@@ -72,28 +97,56 @@
     }
     .trap-nav:hover { background: var(--gears-blue); }
 
-    /* Concentric Containers (Outer 28px = Inner 18px + Padding 10px) */
+    /* 1. Concentric Fuselage Panels + Registration Crosses (+) */
     section { margin-top: 32px; }
     .shell {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
+      position: relative;
+      background: var(--bg-alu);
+      border: 1px solid var(--panel-line);
       border-radius: 28px;
       padding: 10px;
     }
-    .shell--blue {
-      background: var(--surface-tint);
-      border-color: var(--border-blue);
-    }
+    .shell--blue { background: var(--surface-tint); border-color: var(--panel-blue); }
     .inner {
+      position: relative;
       background: var(--bg-white);
       border-radius: 18px; /* Concentric: 28 - 10 = 18px */
       padding: 34px 30px;
       border: 1px solid rgba(11, 13, 18, 0.06);
     }
+    /* Subtle aerospace panel alignment marks (+) */
+    .inner::before, .inner::after {
+      content: "+";
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(11, 13, 18, 0.22);
+      pointer-events: none;
+    }
+    .inner::before { top: 10px; right: 14px; }
+    .inner::after { bottom: 8px; left: 14px; }
 
-    h1 { font-size: clamp(36px, 5vw, 54px); margin: 16px 0 12px; letter-spacing: -0.03em; line-height: 1.08; color: var(--ink-black); }
+    /* 3. Flight Stencil Section Headers */
+    .stencil {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gears-blue);
+      margin-bottom: 10px;
+    }
+    .stencil::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--panel-blue), transparent);
+    }
+
+    h1 { font-size: clamp(36px, 5vw, 54px); margin: 14px 0 12px; letter-spacing: -0.03em; line-height: 1.08; color: var(--ink-black); }
     h2 { font-size: 26px; margin: 0 0 12px; letter-spacing: -0.02em; color: var(--ink-black); }
-    h3 { font-size: 17px; margin: 0 0 8px; color: var(--ink-black); }
+    h3 { font-size: 16.5px; margin: 0 0 8px; color: var(--ink-black); }
     p { margin: 0 0 14px; color: var(--ink-muted); }
     strong { color: var(--ink-black); }
     code {
@@ -101,14 +154,14 @@
       background: var(--surface-tint);
       padding: 2px 6px;
       border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-family: var(--mono);
       font-size: 0.92em;
     }
 
-    /* Trapezoid Action Buttons */
+    /* Rounded Trapezoid Buttons */
     .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
     .btn-trap {
-      padding: 13px 26px;
+      padding: 13px 28px;
       text-decoration: none;
       font-weight: 700;
       font-size: 14.5px;
@@ -125,11 +178,11 @@
     .btn-black { background: var(--ink-black); color: #FFFFFF; }
     .btn-light { background: var(--surface-tint); color: var(--gears-blue); }
 
-    /* Concentric Feature Cards (Outer 22px = Inner 14px + Padding 8px) */
+    /* Concentric Feature Cards */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
     .card-shell {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
+      background: var(--bg-alu);
+      border: 1px solid var(--panel-line);
       border-radius: 22px;
       padding: 8px;
     }
@@ -145,34 +198,42 @@
     /* Roadmap */
     .rm-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
     .rm-item {
-      background: var(--bg-soft);
+      background: var(--bg-alu);
       border-radius: 14px;
       padding: 14px 18px;
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--panel-line);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
     .trap-tag {
-      padding: 4px 14px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
+      display: inline-block;
+      padding: 5px 16px; font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
       clip-path: polygon(7px 0%, calc(100% - 7px) 0%, 100% 100%, 0% 100%);
     }
     .tag-done { background: var(--gears-blue); color: #FFFFFF; }
     .tag-verify { background: var(--ink-black); color: var(--gears-cyan); }
-    .tag-next { background: #DDE6F2; color: var(--ink-black); }
+    .tag-next { background: #DCE6F4; color: var(--ink-black); }
 
-    /* Code Block (Dark Dev Accent Card inside Concentric Shell) */
+    /* Glass Cockpit Code Display */
     .code-shell {
-      margin-top: 20px;
+      margin-top: 22px;
       background: #0B0D12;
       border-radius: 22px;
       padding: 8px;
+      border: 1px solid rgba(0, 200, 255, 0.22);
     }
+    .code-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 14px 10px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: #7C8B9E;
+    }
+    .code-hdr span:last-child { color: var(--gears-cyan); }
     pre {
       margin: 0;
       background: #111620;
       border-radius: 14px; /* Concentric: 22 - 8 = 14px */
       padding: 18px 20px;
       overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-family: var(--mono);
       font-size: 13.5px;
       color: #E6F4FF;
     }
@@ -184,19 +245,38 @@
     .pix-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
     .pix-input {
       flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 12px;
-      background: var(--bg-soft); color: var(--ink-black); border: 1px solid var(--border-blue);
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px; font-weight: 600;
+      background: var(--bg-alu); color: var(--ink-black); border: 1px solid var(--panel-blue);
+      font-family: var(--mono); font-size: 14px; font-weight: 600;
     }
     #pix-msg { font-size: 13px; color: var(--gears-blue); font-weight: 700; }
 
     footer {
-      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border-light);
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--panel-line);
       font-size: 13px; color: var(--ink-muted);
     }
     footer a { color: var(--gears-blue); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
+  <!-- SVG Filter for Smooth Curved Trapezoid Corners (no sharp points) -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <filter id="round-trap">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 4. Minimalist Flight Telemetry Bar -->
+  <div class="telemetry-bar">
+    <div class="telemetry-inner">
+      <span><span class="tel-dot"></span>SYS: <span class="tel-hi">G.O.U.L. v1.0.0</span></span>
+      <span>TARGET: WIN64-X64 &bull; ALIB: 13 MODS &bull; CHECKS: <span class="tel-hi">11/11 PASS</span></span>
+    </div>
+  </div>
+
   <header>
     <nav class="nav-bar">
       <a class="brand" href="#visao-geral">GEARS. <span>// G.O.U.L.</span></a>
@@ -207,27 +287,29 @@
         <a href="#roadmap">Roadmap</a>
         <a href="#apoie-pix">Apoie com PIX</a>
         <a href="goul/">/goul</a>
-        <a class="trap-nav" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">GitHub &nearr;</a>
+        <span class="trap-wrap"><a class="trap-nav" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">GitHub &nearr;</a></span>
       </div>
     </nav>
   </header>
 
   <main class="wrap">
-    <!-- VISÃO GERAL -->
+    <!-- 01 // VISÃO GERAL -->
     <section id="visao-geral">
       <div class="shell shell--blue">
         <div class="inner">
-          <span class="trap-badge">G.O.U.L. v1.0.0 &bull; ALIB INTEGRADO</span>
+          <div class="stencil">01 // VISÃO GERAL</div>
+          <span class="trap-wrap"><span class="trap-badge">G.O.U.L. v1.0.0 &bull; ALIB INTEGRADO</span></span>
           <h1>G.O.U.L.</h1>
           <p>
             <strong>GEARS. Operational &amp; Universal Language</strong> — linguagem de programação compilada (AOT), estaticamente tipada, 100% autossuficiente (<em>self-hosted</em>) e sem Garbage Collector para Windows x86-64. Extensão oficial <code>.gu</code>, binário unificado <code>goul.exe</code> (REPL + runner + compilador), biblioteca padrão <code>std/goul_std.gu</code> e pacotes <code>Alib</code> integrados.
           </p>
           <div class="btns">
-            <a class="btn-trap btn-blue" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Baixar Instalador (goul_install.exe)</a>
-            <a class="btn-trap btn-black" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.zip">Pacote ZIP (Win64)</a>
-            <a class="btn-trap btn-light" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">Repositório GitHub</a>
+            <span class="trap-wrap"><a class="btn-trap btn-blue" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Baixar Instalador (goul_install.exe)</a></span>
+            <span class="trap-wrap"><a class="btn-trap btn-black" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.zip">Pacote ZIP (Win64)</a></span>
+            <span class="trap-wrap"><a class="btn-trap btn-light" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">Repositório GitHub</a></span>
           </div>
           <div class="code-shell">
+            <div class="code-hdr"><span>MAIN.GU // AVIONICS DEV HUD</span><span>SHA-256 DETERMINISTIC</span></div>
             <pre><code><span class="cm">// G.O.U.L. v1.0.0 — Compilação nativa x86-64 com Alib integrado</span>
 <span class="kw">import</span> goul_std;
 <span class="kw">Alib import</span> gears_math;
@@ -240,11 +322,12 @@
       </div>
     </section>
 
-    <!-- FILOSOFIA -->
+    <!-- 02 // FILOSOFIA -->
     <section id="filosofia">
       <div class="shell">
         <div class="inner">
-          <h2>Filosofia</h2>
+          <div class="stencil">02 // FILOSOFIA</div>
+          <h2>Engenharia Sem Peso Morto</h2>
           <p>Projetado do zero para entregar controle total de engenharia com sintaxe limpa e binários nativos minúsculos.</p>
           <div class="grid">
             <div class="card-shell"><div class="card">
@@ -264,11 +347,12 @@
       </div>
     </section>
 
-    <!-- FUNDAÇÃO -->
+    <!-- 03 // FUNDAÇÃO -->
     <section id="fundacao">
       <div class="shell">
         <div class="inner">
-          <h2>Fundação</h2>
+          <div class="stencil">03 // FUNDAÇÃO</div>
+          <h2>GEARS. Corporation</h2>
           <p>
             O projeto <strong>G.O.U.L.</strong> é mantido pela <strong>GEARS. Corporation</strong> (<em>Global Engineering &amp; Advanced Robotic Systems</em>), fundada por <strong>Gabriel Rossi Pereira</strong>.
           </p>
@@ -282,44 +366,46 @@
       </div>
     </section>
 
-    <!-- ROADMAP -->
+    <!-- 04 // ROADMAP -->
     <section id="roadmap">
       <div class="shell">
         <div class="inner">
-          <h2>Roadmap</h2>
+          <div class="stencil">04 // ROADMAP</div>
+          <h2>Plano de Voo</h2>
           <ul class="rm-list">
             <li class="rm-item">
               <span><strong>v1.0.0 — Release Oficial Win64</strong> (<code>.gu</code>, REPL, erros <code>arquivo:linha:coluna</code>, <code>import</code> com deduplicação, <code>std</code>, <code>Alib</code> integrado, 11 testes + CI)</span>
-              <span class="trap-tag tag-done">CONCLUÍDO</span>
+              <span class="trap-wrap"><span class="trap-tag tag-done">CONCLUÍDO</span></span>
             </li>
             <li class="rm-item">
               <span><strong>Verificação SignPath.io / SignPath Foundation</strong> (assinatura digital open-source automatizada no GitHub Actions)</span>
-              <span class="trap-tag tag-verify">EM VERIFICAÇÃO</span>
+              <span class="trap-wrap"><span class="trap-tag tag-verify">EM VERIFICAÇÃO</span></span>
             </li>
             <li class="rm-item">
               <span><strong>v1.1 — Multi-Target Estável</strong> (estabilização de <code>--target=linux64</code> ELF64 e <code>--target=atom-os</code>)</span>
-              <span class="trap-tag tag-next">PLANEJADO</span>
+              <span class="trap-wrap"><span class="trap-tag tag-next">PLANEJADO</span></span>
             </li>
             <li class="rm-item">
               <span><strong>v1.2 — Unidades Físicas Estáticas</strong> (verificação dimensional em compilação: <code>mm</code>, <code>sec</code>, <code>deg_c</code>, <code>vec3&lt;T&gt;</code>)</span>
-              <span class="trap-tag tag-next">PLANEJADO</span>
+              <span class="trap-wrap"><span class="trap-tag tag-next">PLANEJADO</span></span>
             </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- APOIE COM PIX -->
+    <!-- 05 // APOIE COM PIX -->
     <section id="apoie-pix">
       <div class="shell shell--blue">
         <div class="inner">
-          <h2>Apoie com PIX</h2>
+          <div class="stencil">05 // APOIE COM PIX</div>
+          <h2>Financie o Desenvolvimento Aberto</h2>
           <p>
             O G.O.U.L. é gratuito e open-source. Seu apoio via PIX financia infraestrutura, assinatura digital e o desenvolvimento contínuo do compilador e da biblioteca <code>Alib</code>.
           </p>
           <div class="pix-row">
             <input id="pix-key" class="pix-input" type="text" value="gabrielrossipe@gmail.com" readonly aria-label="Chave PIX oficial" />
-            <button type="button" class="btn-trap btn-blue" onclick="copyPix()">Copiar Chave PIX</button>
+            <span class="trap-wrap"><button type="button" class="btn-trap btn-blue" onclick="copyPix()">Copiar Chave PIX</button></span>
           </div>
           <p id="pix-msg" style="margin-top:10px;min-height:20px;"></p>
         </div>
