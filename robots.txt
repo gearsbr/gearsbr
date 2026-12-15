@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gearsbr.github.io/gearsbr/sitemap.xml
