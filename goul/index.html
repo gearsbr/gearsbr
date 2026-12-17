@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G.O.U.L. v1.0.0 — GEARS. Operational &amp; Universal Language</title>
-  <meta name="description" content="Download G.O.U.L. v1.0.0 — self-hosted AOT x86-64 programming language (.gu) with zero Garbage Collector, bundled Alib library, interactive REPL, and SHA-256 deterministic builds." />
+  <title>G.O.U.L. v1.0.1 — GEARS. Operational &amp; Universal Language</title>
+  <meta name="description" content="Download G.O.U.L. v1.0.1 — self-hosted AOT x86-64 programming language (.gu) with zero Garbage Collector, bundled Alib library, interactive REPL, and SHA-256 deterministic builds." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://gearsbr.github.io/goul/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="G.O.U.L. v1.0.0 — Self-Hosted x86-64 Language" />
+  <meta property="og:title" content="G.O.U.L. v1.0.1 — Self-Hosted x86-64 Language" />
   <meta property="og:description" content="Download goul_install.exe, explore Alib built-in modules, and compile tiny native Windows x86-64 binaries." />
   <meta property="og:url" content="https://gearsbr.github.io/goul/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -146,15 +146,15 @@
 
     <div class="hero-shell">
       <div class="hero-inner">
-        <span class="badge">G.O.U.L. DEV &bull; v1.0.0 + ALIB BUNDLED</span>
+        <span class="badge">G.O.U.L. DEV &bull; v1.0.1 + ALIB BUNDLED</span>
         <h1>G.O.U.L.</h1>
         <p class="lead">
           <strong>GEARS. Operational &amp; Universal Language</strong> — a statically typed, self-hosted AOT x86-64 programming language (<code>.gu</code>) with zero Garbage Collector, bundled <code>Alib</code> ecosystem library, interactive REPL, and bit-for-bit SHA-256 deterministic builds.
         </p>
         <div class="btns">
           <a class="btn btn-primary" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Download Installer (goul_install.exe)</a>
-          <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.zip">Portable ZIP (Win64)</a>
-          <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.sha256">SHA-256 Checksums</a>
+          <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.1_win64.zip">Portable ZIP (Win64)</a>
+          <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.1_win64.sha256">SHA-256 Checksums</a>
           <a class="btn btn-sec" href="https://github.com/gearsbr/G.O.U.L">Source Code</a>
         </div>
       </div>
@@ -167,7 +167,7 @@
       </div></div>
       <div class="card-shell"><div class="card">
         <h3>Alib + std Built-In</h3>
-        <p>Ships with <code>std/goul_std.gu</code> and the full <code>Alib</code> package suite (<code>gears_math</code>, <code>gears_font</code>, <code>gears_3d</code>, <code>gears_slicer</code>, <code>vita</code>) ready to import.</p>
+        <p>Ships with <code>std/goul_std.gu</code> and the full <code>Alib</code> package suite (<code>math</code>, <code>str</code>, <code>io</code>, <code>rand</code>, <code>time</code>) ready to import.</p>
       </div></div>
       <div class="card-shell"><div class="card">
         <h3>Unified Binary (<code>goul.exe</code>)</h3>
@@ -176,12 +176,12 @@
     </div>
 
     <div class="code-shell">
-      <pre><code><span class="cm">// G.O.U.L. v1.0.0 + Alib built-in</span>
+      <pre><code><span class="cm">// G.O.U.L. v1.0.1 + Alib built-in</span>
 <span class="kw">import</span> goul_std;
-<span class="kw">Alib import</span> gears_math;
+<span class="kw">Alib import</span> math;
 
 <span class="kw">fn</span> main() -&gt; i64 {
-    <span class="kw">return</span> gears_clamp(gears_lerp(10, 50, 80), 0, 100); <span class="cm">// 42</span>
+    <span class="kw">return</span> math_clamp(math_lerp(10, 50, 80), 0, 100); <span class="cm">// 42</span>
 }</code></pre>
     </div>
 
