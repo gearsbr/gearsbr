@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GEARS. — G.O.U.L. Programming Language (v1.0.0)</title>
-  <meta name="description" content="G.O.U.L. (GEARS. Operational & Universal Language) v1.0.0 — linguagem compilada AOT x86-64, 100% self-hosted, sem Garbage Collector, com Alib integrado e determinismo SHA-256." />
+  <title>GEARS. — G.O.U.L. Programming Language (v1.0.1)</title>
+  <meta name="description" content="G.O.U.L. (GEARS. Operational & Universal Language) v1.0.1 — linguagem compilada AOT x86-64, 100% self-hosted, sem Garbage Collector, com Alib integrado e determinismo SHA-256." />
   <meta name="keywords" content="G.O.U.L., GOUL, linguagem de programacao, compilador x86-64, self-hosted, AOT, GEARS Corporation, Alib, .gu" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://gearsbr.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="G.O.U.L. v1.0.0 — GEARS. Operational & Universal Language" />
+  <meta property="og:title" content="G.O.U.L. v1.0.1 — GEARS. Operational & Universal Language" />
   <meta property="og:description" content="Linguagem compilada AOT x86-64, 100% self-hosted, zero GC, binário unificado goul.exe e biblioteca Alib integrada." />
   <meta property="og:url" content="https://gearsbr.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="G.O.U.L. v1.0.0 — GEARS." />
+  <meta name="twitter:title" content="G.O.U.L. v1.0.1 — GEARS." />
   <meta name="twitter:description" content="Linguagem compilada AOT x86-64, self-hosted, zero GC, com Alib integrado." />
   <script type="application/ld+json">
   {
@@ -298,8 +298,8 @@
   <!-- 4. Minimalist Flight Telemetry Bar -->
   <div class="telemetry-bar">
     <div class="telemetry-inner">
-      <span><span class="tel-dot"></span>SYS: <span class="tel-hi">G.O.U.L. v1.0.0</span></span>
-      <span>TARGET: WIN64-X64 &bull; ALIB: 13 MODS &bull; CHECKS: <span class="tel-hi">11/11 PASS</span></span>
+      <span><span class="tel-dot"></span>SYS: <span class="tel-hi">G.O.U.L. v1.0.1</span></span>
+      <span>TARGET: WIN64-X64 &bull; ALIB: 5 MODS &bull; CHECKS: <span class="tel-hi">11/11 PASS</span></span>
     </div>
   </div>
 
@@ -324,24 +324,24 @@
       <div class="shell shell--blue">
         <div class="inner">
           <div class="stencil">01 // VISÃO GERAL</div>
-          <span class="trap-wrap"><span class="trap-badge">G.O.U.L. v1.0.0 &bull; ALIB INTEGRADO</span></span>
+          <span class="trap-wrap"><span class="trap-badge">G.O.U.L. v1.0.1 &bull; ALIB INTEGRADO</span></span>
           <h1>G.O.U.L.</h1>
           <p>
             <strong>GEARS. Operational &amp; Universal Language</strong> — linguagem de programação compilada (AOT), estaticamente tipada, 100% autossuficiente (<em>self-hosted</em>) e sem Garbage Collector para Windows x86-64. Extensão oficial <code>.gu</code>, binário unificado <code>goul.exe</code> (REPL + runner + compilador), biblioteca padrão <code>std/goul_std.gu</code> e pacotes <code>Alib</code> integrados.
           </p>
           <div class="btns">
             <span class="trap-wrap"><a class="btn-trap btn-blue" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/goul_install.exe">Baixar Instalador (goul_install.exe)</a></span>
-            <span class="trap-wrap"><a class="btn-trap btn-black" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.0_win64.zip">Pacote ZIP (Win64)</a></span>
+            <span class="trap-wrap"><a class="btn-trap btn-black" href="https://github.com/gearsbr/G.O.U.L/releases/latest/download/GOUL_v1.0.1_win64.zip">Pacote ZIP (Win64)</a></span>
             <span class="trap-wrap"><a class="btn-trap btn-light" href="https://github.com/gearsbr/G.O.U.L" target="_blank" rel="noopener">Repositório GitHub</a></span>
           </div>
           <div class="code-shell">
             <div class="code-hdr"><span>MAIN.GU // AVIONICS DEV HUD</span><span>SHA-256 DETERMINISTIC</span></div>
-            <pre><code><span class="cm">// G.O.U.L. v1.0.0 — Compilação nativa x86-64 com Alib integrado</span>
+            <pre><code><span class="cm">// G.O.U.L. v1.0.1 — Compilação nativa x86-64 com Alib integrado</span>
 <span class="kw">import</span> goul_std;
-<span class="kw">Alib import</span> gears_math;
+<span class="kw">Alib import</span> math;
 
 <span class="kw">fn</span> main() -&gt; i64 {
-    <span class="kw">return</span> gears_clamp(gears_lerp(10, 50, 80), 0, 100); <span class="cm">// 42</span>
+    <span class="kw">return</span> math_clamp(math_lerp(10, 50, 80), 0, 100); <span class="cm">// 42</span>
 }</code></pre>
           </div>
         </div>
@@ -400,12 +400,12 @@
           <h2>Plano de Voo</h2>
           <ul class="rm-list">
             <li class="rm-item">
-              <span><strong>v1.0.0 — Release Oficial Win64</strong> (<code>.gu</code>, REPL, erros <code>arquivo:linha:coluna</code>, <code>import</code> com deduplicação, <code>std</code>, <code>Alib</code> integrado, 11 testes + CI)</span>
+              <span><strong>v1.0.1 — Release Oficial Win64</strong> (<code>.gu</code>, REPL, erros <code>arquivo:linha:coluna</code>, <code>import</code> com deduplicação, <code>std</code>, <code>Alib</code> integrado, 11 testes + CI)</span>
               <span class="trap-wrap"><span class="trap-tag tag-done">CONCLUÍDO</span></span>
             </li>
             <li class="rm-item">
               <span><strong>Verificação SignPath.io / SignPath Foundation</strong> (assinatura digital open-source automatizada no GitHub Actions)</span>
-              <span class="trap-wrap"><span class="trap-tag tag-verify">EM VERIFICAÇÃO</span></span>
+              <span class="trap-wrap"><span class="trap-tag tag-verify">ROADMAP (v1.1+)</span></span>
             </li>
             <li class="rm-item">
               <span><strong>v1.1 — Multi-Target Estável</strong> (estabilização de <code>--target=linux64</code> ELF64 e <code>--target=atom-os</code>)</span>
